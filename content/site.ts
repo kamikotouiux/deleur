@@ -79,7 +79,7 @@ export const site = {
   },
   // Home gallery: work outside the 8 selected cases, to show range.
   gallery: {
-    main: { src: "/media/tjaz9n1OoaKAv3CI4nloY7p6CMM.webp", alt: "Puma Speedcat" },
+    main: { src: "/media/HA500byyGPjqSIZH3uhKHgV8w18-poster.jpg", video: "/media/HA500byyGPjqSIZH3uhKHgV8w18.mp4", alt: "Puma Speedcat relaunch campaign" },
     images: [
       { src: "/media/MNMvFK9eEaNdVqcSlsWeDt1FI.webp", alt: "Kyiv School of Economics merch" },
       { src: "/media/LfRA2C7QiqTI569F36R3pKsAwZs.webp", alt: "Prism app" },

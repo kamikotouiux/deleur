@@ -42,7 +42,7 @@ export const works: Work[] = [
     // TODO: link to the campaign itself
     next: ["1cpay", "kyiv-school-of-economics", "curvo-ai"],
     media: [
-      v("HA500byyGPjqSIZH3uhKHgV8w18.mp4", 1920, 668),
+      v("HA500byyGPjqSIZH3uhKHgV8w18.mp4", 2560, 890),
       m("qPsSUlQDhbHbZGuzRvTlQ7GxHA.webp", 1440, 754),
       v("1fzlSeKtLTgmRnA2goMezXgNZlU.mp4", 1278, 720),
       m("tjaz9n1OoaKAv3CI4nloY7p6CMM.webp", 2048, 1178),

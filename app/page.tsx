@@ -98,7 +98,7 @@ export default function Home() {
 
         {/* Gallery */}
         <section className="gallery">
-          <ParallaxMedia className="gallery__main" src={site.gallery.main.src} parallax={15} />
+          <ParallaxMedia className="gallery__main" src={site.gallery.main.src} video={site.gallery.main.video} alt={site.gallery.main.alt} parallax={15} />
           <div className="gallery__row">
             {site.gallery.images.map((im) => (
               <div key={im.src}>
