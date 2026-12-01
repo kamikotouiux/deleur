@@ -934,7 +934,9 @@ main.main > * {
 .service__inner > :first-child {
   flex: 1 0 0;
 }
-.service--dim .service__inner {
+/* every other service is grey; set on the children because the scroll-in motion
+   writes an inline opacity on .service__inner itself */
+.service--dim .service__inner > * {
   opacity: 0.4;
 }
 @media (min-width: 810px) and (max-width: 1199.98px) {
@@ -2098,71 +2100,4 @@ main.main > * {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* ------------------------------------------------------------------
-   Preloader (components/Preloader.tsx), first visit per session.
-   Layout follows the "Slide Preloader" component: 260px card, 11px head row.
-------------------------------------------------------------------- */
-.pl-done .preloader {
-  display: none;
-}
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  overflow: hidden;
-  background: var(--bg);
-  user-select: none;
-  -webkit-user-select: none;
-}
-.preloader__center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  pointer-events: none;
-}
-.preloader__card-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: min(260px, 80vw);
-}
-.preloader__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-bottom: 10px;
-  overflow: hidden;
-  font-family: var(--font-inter), "Inter", sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--text);
-}
-.preloader__brand {
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.preloader__count {
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-}
-.preloader__card {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.03);
-  transform: translate3d(0, 0, 0);
-}
-.preloader__card img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }

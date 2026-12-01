@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Nav from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
-import Preloader from "@/components/Preloader";
-import { PRELOADER_KEY } from "@/content/preloader";
 import SmoothScroll from "@/components/SmoothScroll";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -23,17 +21,8 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Skip the preloader before first paint once it has played in this session */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("${PRELOADER_KEY}"))document.documentElement.classList.add("pl-done")}catch(e){}`,
-          }}
-        />
-      </head>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
       <body>
-        <Preloader />
         <SmoothScroll />
         <Nav />
         {children}
