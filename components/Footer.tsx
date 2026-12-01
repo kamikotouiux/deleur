@@ -32,10 +32,14 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer__socials">
-        {site.socials.map((s) => (
-          <a key={s.label} className="social-btn" href={s.href} target="_blank" rel="noopener noreferrer">
-            <span className="mono">{s.label}</span>
-          </a>
+        {site.socials.map((group, g) => (
+          <div className="footer__social-group" key={g}>
+            {group.map((l) => (
+              <a key={l.label} className="social-btn" href={l.href} target="_blank" rel="noopener noreferrer">
+                <span className="mono">{l.label}</span>
+              </a>
+            ))}
+          </div>
         ))}
       </div>
     </footer>

@@ -18,9 +18,16 @@ export const site = {
     { label: "kamikotouiux@gmail.com", href: "mailto:kamikotouiux@gmail.com", external: false },
     { label: "Telegram", href: "https://t.me/arctiqqa", external: true },
   ],
+  // Footer links, grouped per founder (10px between groups)
   socials: [
-    { label: "Daniel Portfolio", href: "https://danielkurilenko.com" },
-    { label: "Val Portfolio", href: "https://anpilogov.framer.website/" },
+    [
+      { label: "Daniel Portfolio", href: "https://danielkurilenko.com" },
+      { label: "Daniel LinkedIn", href: "https://www.linkedin.com/in/daniel-kurilenko/" },
+    ],
+    [
+      { label: "Val Portfolio", href: "https://anpilogov.framer.website/" },
+      { label: "Val LinkedIn", href: "https://www.linkedin.com/in/anpilogov-vv" },
+    ],
   ],
   about: {
     // Portraits. Put a file in /public/media and set `src` (e.g. "/media/daniel.jpg") to replace a placeholder.
@@ -36,10 +43,7 @@ export const site = {
     // punks.design and Val's Notion "Design Punks Cases" (see content/brief.md).
     // Rows without a year come from client lists where the year isn't stated.
     experience: [
-      { company: "Deléur", role: "Co-founders", year: "2026 — now" },
-      { company: "SixCat", role: "Daniel · Head of Design", year: "2026 — now" },
       { company: "BoxExchanger", role: "Daniel · Admin panel & UI kit", year: "2026 — now" },
-      { company: "Tambard", role: "Daniel · UX/UI audit & website", year: "2026 — now" },
       { company: "1Cpay", role: "Daniel · Landing design & development", year: "2026" },
       { company: "Web3Hub", role: "Daniel · Web design", year: "2026" },
       { company: "CPA Home", role: "Daniel · Web design", year: "2026" },
@@ -54,10 +58,7 @@ export const site = {
       { company: "Friez & Burgz", role: "Val · Brand identity", year: "2024" },
       { company: "Engine", role: "Daniel · Product design, via Noco", year: "2023–2024" },
       { company: "ai.nl", role: "Daniel · Product design, via Noco", year: "2023–2024" },
-      { company: "Qorums", role: "Daniel · Product design, via Noco", year: "2023–2024" },
-      { company: "Design Punks", role: "Val · CEO, creative studio", year: "2023 — now" },
       { company: "Acquire", role: "Daniel · Product design, via Zajno", year: "until 2023" },
-      { company: "Zajno", role: "Daniel · Designer", year: "2019–2023" },
       { company: "McDonald's", role: "Val · Client", year: "" },
       { company: "KFC", role: "Val · Client", year: "" },
       { company: "Sony", role: "Val · Client", year: "" },
@@ -105,6 +106,10 @@ export const site = {
     "Product design (UX/UI)",
     "App design",
     "Design systems",
+    "Art direction",
+    "Development",
+    "No-code development",
+    "Pitch decks",
   ],
   trail: [
     "/media/877A213NQfwwNiWJ6sCvcsuDUys.webp",

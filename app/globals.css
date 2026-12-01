@@ -1753,3 +1753,12 @@ main.main > * {
 .all-works--on-dark {
   background: #000;
 }
+
+/* Footer links: one group per founder, 10px between groups */
+.footer__socials {
+  gap: 10px;
+}
+.footer__social-group {
+  display: flex;
+  gap: 2px;
+}
