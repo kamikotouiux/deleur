@@ -48,7 +48,7 @@ export default function Home() {
           <div className="about__body">
             <div className="about__image">
               {site.about.avatars.map((a) => (
-                <Avatar key={a.label} className="about__avatar" photo={a.photo} letters={a.letters} alt={a.alt} accent={site.about.avatarAccent} bg={site.about.avatarBg} />
+                <Avatar key={a.label} className="about__avatar" photo={a.photo} alt={a.alt} bg={site.about.avatarBg} />
               ))}
             </div>
             <div className="about__info">

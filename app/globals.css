@@ -1786,18 +1786,11 @@ main.main > * {
   background: rgba(18, 18, 18, 0.55);
 }
 
-/* Founder avatars: background colour + masked initial + polaroid */
+/* Founder avatars: background colour + polaroid */
 .avatar {
   position: relative;
   overflow: hidden;
   background: var(--avatar-bg, #dcdcdc);
-}
-.avatar__letters {
-  position: absolute;
-  inset: 0;
-  background: var(--avatar-accent, #f24822);
-  -webkit-mask: var(--avatar-letters) center / cover no-repeat;
-  mask: var(--avatar-letters) center / cover no-repeat;
 }
 .avatar__photo {
   position: absolute;

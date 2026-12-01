@@ -30,15 +30,11 @@ export const site = {
     ],
   ],
   about: {
-    // Founder portraits, built from layers (Figma "Deleur-Content", page 2):
-    // a flat background, a giant initial (SVG used as a mask, so its colour is free)
-    // and the polaroid + stickers on top. Change `avatarAccent` to recolour both letters.
-    // Variants from the file: red #f24822, green #7f9b86, grey #bbbbbb.
-    avatarAccent: "#f24822",
+    // Founder portraits: polaroid + stickers (Figma "Deleur-Content", page 2) on a flat background.
     avatarBg: "#dcdcdc",
     avatars: [
-      { photo: "/media/avatars/daniel.webp", letters: "/media/avatars/letters-daniel.svg", alt: "Daniel Kurilenko", label: "Daniel Kurilenko", role: "Co-founder & Creative Director" },
-      { photo: "/media/avatars/val.webp", letters: "/media/avatars/letters-val.svg", alt: "Val Anpilogov", label: "Val Anpilogov", role: "Co-founder & Creative Director" },
+      { photo: "/media/avatars/daniel.webp", alt: "Daniel Kurilenko", label: "Daniel Kurilenko", role: "Co-founder & Creative Director" },
+      { photo: "/media/avatars/val.webp", alt: "Val Anpilogov", label: "Val Anpilogov", role: "Co-founder & Creative Director" },
     ],
     paragraphs: [
       "We create brands, campaigns, websites and digital products with a character of their own. Val and Daniel lead one team from the first conversation to the finished work.",
