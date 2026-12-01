@@ -1998,14 +1998,14 @@ main.main > * {
 .page-transition--active {
   pointer-events: auto;
 }
-.page-transition__strip {
+.page-transition__plane {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  inset: 0;
 }
 .page-transition__layer {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
   overflow: hidden;
   clip-path: inset(100% 0% 0% 0%);
 }
@@ -2019,7 +2019,6 @@ main.main > * {
 .page-transition__brand {
   position: absolute;
   top: 0;
-  width: 100vw;
   height: 100%;
   display: flex;
   align-items: center;
@@ -2102,7 +2101,8 @@ main.main > * {
 }
 
 /* ------------------------------------------------------------------
-   Preloader (components/Preloader.tsx), first visit per session
+   Preloader (components/Preloader.tsx), first visit per session.
+   Layout follows the "Slide Preloader" component: 260px card, 11px head row.
 ------------------------------------------------------------------- */
 .pl-done .preloader {
   display: none;
@@ -2111,96 +2111,58 @@ main.main > * {
   position: fixed;
   inset: 0;
   z-index: 2000;
+  overflow: hidden;
   background: var(--bg);
-  color: var(--text);
-  clip-path: inset(0% 0% 0% 0%);
-  transition: clip-path 0.9s cubic-bezier(0.83, 0, 0.17, 1);
+  user-select: none;
+  -webkit-user-select: none;
 }
-.preloader--wipe {
-  clip-path: inset(0% 0% 100% 0%);
-}
-/* entry lives on the wrapper so it can't fight the exit transition on the frame */
-.preloader__frame-in {
+.preloader__center {
   position: absolute;
   inset: 0;
-  animation: pl-frame-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
 }
-.preloader__frame {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: min(240px, 46vw);
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-visual);
+.preloader__card-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(260px, 80vw);
+}
+.preloader__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 10px;
   overflow: hidden;
-  isolation: isolate;
-  background: #dcdcdc;
-  transform: translate(-50%, -50%);
-  transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.5s ease;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
 }
-.preloader--out .preloader__frame,
-.preloader--wipe .preloader__frame {
-  transform: translate(-50%, -60%) scale(0.92);
-  opacity: 0;
+.preloader__brand {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
-@keyframes pl-frame-in {
-  from { transform: translateY(6%) scale(0.96); opacity: 0; }
-  to { transform: none; opacity: 1; }
+.preloader__count {
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
 }
-.preloader__img {
+.preloader__card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.03);
+  transform: translate3d(0, 0, 0);
+}
+.preloader__card img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: translateY(100%);
-}
-.preloader__img.is-on,
-.preloader__img.is-off {
-  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
-}
-.preloader__img.is-on {
-  transform: none;
-  z-index: 1;
-}
-.preloader__img.is-off {
-  transform: translateY(-35%);
-}
-.preloader__bottom {
-  position: absolute;
-  left: 5px;
-  right: 5px;
-  bottom: 5px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  font-size: min(160px, 15vw);
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  text-transform: uppercase;
-}
-.preloader__mask {
-  display: block;
-  overflow: hidden;
-  padding-top: 0.18em; /* room for the accent on É */
-}
-.preloader__brand,
-.preloader__count {
-  display: block;
-  animation: pl-text-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
-  transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.preloader__count {
-  font-variant-numeric: tabular-nums;
-}
-.preloader--out .preloader__brand,
-.preloader--out .preloader__count,
-.preloader--wipe .preloader__brand,
-.preloader--wipe .preloader__count {
-  animation: none;
-  transform: translateY(-105%);
-}
-@keyframes pl-text-in {
-  from { transform: translateY(105%); }
-  to { transform: none; }
 }

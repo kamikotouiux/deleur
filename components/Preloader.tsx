@@ -1,125 +1,142 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { animate, motion, useMotionValue } from "motion/react";
 import { site } from "@/content/site";
 import { PRELOADER_KEY } from "@/content/preloader";
 
-/* First-visit preloader: a small frame flicks through the case previews, the studio name and
-   a 00→100 counter sit in masks at the bottom. At 100 it leaves in two steps: the content slides
-   up out of its masks, then the panel is wiped away from the bottom up.
-   Shown once per browser session (sessionStorage). An inline script in <head> (app/layout.tsx)
-   hides it before first paint on later visits, so it never flashes. */
+/* First-visit preloader. Port of the free Framer component "Slide Preloader" by DOT
+   (framer.com/marketplace/components/slide-preloader), with the settings of its demo:
+   260px 4:5 card flicking through the reel, brand name + padded counter above it (11px, 600),
+   counter 0→100 over 3.2s, hold 0.35s, text slides up and the card clips away,
+   then the whole screen fades out. Brand, images and background are ours.
+   Shown once per browser session; an inline script in <head> (app/layout.tsx) hides it
+   before first paint on later visits. */
 
 const IMAGES = Array.from({ length: 8 }, (_, i) => `/media/preload/${String(i + 1).padStart(2, "0")}.webp`);
-const DURATION = 2600; // counter run when the page is already loaded, ms
-const HOLD = 250; // at 100 before leaving, ms
-const STEP = 320; // per preview in the frame, ms
-const OUT = 650; // content leaving, ms
-const WIPE = 900; // panel wipe, ms
-
-type Phase = "count" | "out" | "wipe" | "done";
+const DURATION = 3.2; // counter to 100, s ("editorial" preset)
+const HOLD = 0.35; // at 100 before the centre leaves, s
+const REVEAL_DELAY = 0.35; // on the clean canvas before the screen goes, s
+const CYCLE_MS = 350; // per reel frame
+const ENTRANCE = 0.85; // s
+const EXIT = 0.85; // s
+const EASE = [0.85, 0, 0.15, 1] as const;
 
 export default function Preloader() {
-  const [phase, setPhase] = useState<Phase>("count");
-  const [n, setN] = useState(0);
-  const [slide, setSlide] = useState(0);
-  const loaded = useRef(false);
+  const [visible, setVisible] = useState(true);
+  const [leaving, setLeaving] = useState(false); // centre elements out
+  const [exiting, setExiting] = useState(false); // whole screen out
+  const [count, setCount] = useState(0);
+  const [frame, setFrame] = useState(0);
+  const progress = useMotionValue(0);
+  const images = useMemo(() => IMAGES, []);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (root.classList.contains("pl-done")) {
-      setPhase("done");
+    if (document.documentElement.classList.contains("pl-done") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("pl-done");
+      setVisible(false);
       return;
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root.classList.add("pl-done");
-      setPhase("done");
-      return;
-    }
-    // block page scrolling (also smooth-scroll's wheel handler) while it runs
+    images.forEach((src) => {
+      const im = new Image();
+      im.src = src;
+    });
+    const unsub = progress.on("change", (v) => setCount(Math.min(100, Math.floor(v))));
+    const timers: number[] = [];
+    const run = animate(progress, 100, {
+      duration: DURATION,
+      ease: EASE,
+      onComplete: () => {
+        timers.push(
+          window.setTimeout(() => {
+            setLeaving(true);
+            timers.push(
+              window.setTimeout(() => {
+                setExiting(true);
+                timers.push(
+                  window.setTimeout(() => {
+                    try {
+                      sessionStorage.setItem(PRELOADER_KEY, "1");
+                    } catch {}
+                    document.documentElement.classList.add("pl-done");
+                    setVisible(false);
+                  }, (EXIT + 0.15) * 1000),
+                );
+              }, (0.38 + REVEAL_DELAY) * 1000),
+            );
+          }, HOLD * 1000),
+        );
+      },
+    });
+    // keep the page from scrolling underneath (smooth scroll listens to wheel on window)
     const block = (e: Event) => {
       e.preventDefault();
       e.stopPropagation();
     };
     window.addEventListener("wheel", block, { capture: true, passive: false });
     window.addEventListener("touchmove", block, { capture: true, passive: false });
-
-    const onLoad = () => (loaded.current = true);
-    if (document.readyState === "complete") onLoad();
-    else window.addEventListener("load", onLoad, { once: true });
-
-    // counter: eased run to 100, parks at 90 until the page has loaded
-    let raf = 0;
-    let shown = 0;
-    const t0 = performance.now();
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const tick = (now: number) => {
-      const target = Math.round(ease(Math.min(1, (now - t0) / DURATION)) * 100);
-      shown = loaded.current ? target : Math.min(target, 90);
-      setN(shown);
-      if (shown < 100) raf = requestAnimationFrame(tick);
-      else {
-        window.setTimeout(() => setPhase("out"), HOLD);
-      }
-    };
-    raf = requestAnimationFrame(tick);
-
-    const reel = window.setInterval(() => setSlide((s) => s + 1), STEP);
-
     return () => {
-      cancelAnimationFrame(raf);
-      window.clearInterval(reel);
+      run.stop();
+      unsub();
+      timers.forEach(clearTimeout);
       window.removeEventListener("wheel", block, { capture: true });
       window.removeEventListener("touchmove", block, { capture: true });
-      window.removeEventListener("load", onLoad);
     };
-  }, []);
+  }, [images, progress]);
+
+  // reel
+  useEffect(() => {
+    if (!visible || leaving) return;
+    const t = window.setInterval(() => setFrame((f) => (f + 1) % images.length), CYCLE_MS);
+    return () => window.clearInterval(t);
+  }, [visible, leaving, images.length]);
 
   useEffect(() => {
-    if (phase === "out") {
-      const t = window.setTimeout(() => setPhase("wipe"), OUT - 150);
-      return () => window.clearTimeout(t);
-    }
-    if (phase === "wipe") {
-      window.scrollTo(0, 0);
-      const t = window.setTimeout(() => {
-        try {
-          sessionStorage.setItem(PRELOADER_KEY, "1");
-        } catch {}
-        document.documentElement.classList.add("pl-done");
-        setPhase("done");
-      }, WIPE);
-      return () => window.clearTimeout(t);
-    }
-  }, [phase]);
+    if (exiting) window.scrollTo(0, 0);
+  }, [exiting]);
 
-  if (phase === "done") return null;
+  if (!visible) return null;
 
-  const current = slide % IMAGES.length;
+  const text = (delay: number) => ({
+    initial: { y: "120%", opacity: 0 },
+    animate: leaving
+      ? { y: "-120%", opacity: 0, transition: { duration: 0.38, ease: EASE } }
+      : { y: "0%", opacity: 1, transition: { duration: ENTRANCE, ease: EASE, delay } },
+  });
+
   return (
-    <div className={`preloader preloader--${phase}`} aria-hidden>
-      <div className="preloader__frame-in">
-      <div className="preloader__frame">
-        {IMAGES.map((src, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={src}
-            src={src}
-            alt=""
-            className={`preloader__img${i === current ? " is-on" : ""}${i === (current + IMAGES.length - 1) % IMAGES.length && slide > 0 ? " is-off" : ""}`}
-            decoding="async"
-          />
-        ))}
+    <motion.div
+      className="preloader"
+      aria-hidden
+      animate={exiting ? { opacity: 0, transition: { duration: EXIT, ease: EASE } } : { opacity: 1 }}
+      style={{ pointerEvents: exiting ? "none" : "auto" }}
+    >
+      <div className="preloader__center">
+        <div className="preloader__card-wrap">
+          <div className="preloader__head">
+            <motion.div className="preloader__brand" {...text(0.04)}>
+              {site.name}
+            </motion.div>
+            <motion.div className="preloader__count" {...text(0.08)}>
+              {String(count).padStart(2, "0")}
+            </motion.div>
+          </div>
+          <motion.div
+            className="preloader__card"
+            initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
+            animate={
+              leaving
+                ? { clipPath: "inset(0% 0% 100% 0%)", transition: { duration: 0.42, ease: EASE } }
+                : { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: ENTRANCE, ease: EASE, delay: 0.1 } }
+            }
+          >
+            {images.map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={src} src={src} alt="" loading="eager" style={{ display: i === frame ? "block" : "none" }} />
+            ))}
+          </motion.div>
+        </div>
       </div>
-      </div>
-      <div className="preloader__bottom">
-        <span className="preloader__mask">
-          <span className="preloader__brand">{site.name}</span>
-        </span>
-        <span className="preloader__mask">
-          <span className="preloader__count">{String(n).padStart(2, "0")}</span>
-        </span>
-      </div>
-    </div>
+    </motion.div>
   );
 }

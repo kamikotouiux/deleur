@@ -34,19 +34,18 @@ export default function PageTransition() {
   const fromPath = useRef(pathname);
   const [strips, setStrips] = useState(STRIPS_DESKTOP);
 
+  // page width without the scrollbar, so strips land on whole pixels and the label is centred
+  const [vw, setVw] = useState(0);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 809.98px)");
-    const set = () => setStrips(mq.matches ? STRIPS_PHONE : STRIPS_DESKTOP);
+    const set = () => {
+      setStrips(mq.matches ? STRIPS_PHONE : STRIPS_DESKTOP);
+      setVw(document.documentElement.clientWidth);
+    };
     set();
-    mq.addEventListener("change", set);
-    return () => mq.removeEventListener("change", set);
+    window.addEventListener("resize", set);
+    return () => window.removeEventListener("resize", set);
   }, []);
-
-  // expose the phase so in-view text effects can wait for the reveal
-  useEffect(() => {
-    document.documentElement.dataset.pt = phase;
-    if (phase === "reveal") window.dispatchEvent(new Event("pt:reveal"));
-  }, [phase]);
 
   // Intercept clicks before Next's <Link> handles them
   useEffect(() => {
@@ -102,33 +101,37 @@ export default function PageTransition() {
     }
   };
 
+  // whole-pixel columns: edges of neighbours meet exactly, no hairline seams
+  const edge = (i: number) => Math.round((i * vw) / strips);
+  const layers = (layer: "dark" | "light") =>
+    Array.from({ length: strips }, (_, i) => (
+      <motion.div
+        key={`${layer}-${i}`}
+        className={`page-transition__layer page-transition__layer--${layer}`}
+        style={{ left: edge(i), width: edge(i + 1) - edge(i) }}
+        initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
+        animate={{ clipPath: clip }}
+        transition={phase === "idle" ? { duration: 0 } : { duration: DURATION, ease: EASE, delay: delay(i, layer) }}
+        onAnimationComplete={() => {
+          // the trailing layer of the last strip finishes last
+          const trailing = phase === "reveal" ? "dark" : "light";
+          if (i === last && layer === trailing) done();
+        }}
+      >
+        {layer === "light" && (
+          // one page-wide label per strip, shifted so the pieces line up into one centred word
+          <span className="page-transition__brand mono" style={{ left: -edge(i), width: vw }}>
+            {site.name}
+          </span>
+        )}
+      </motion.div>
+    ));
+
   return (
     <div className={`page-transition${phase === "idle" ? "" : " page-transition--active"}`} aria-hidden>
-      {Array.from({ length: strips }, (_, i) => (
-        <div key={i} className="page-transition__strip" style={{ left: `${(i * 100) / strips}vw`, width: `calc(${100 / strips}vw + 1px)` }}>
-          {(["dark", "light"] as const).map((layer) => (
-            <motion.div
-              key={layer}
-              className={`page-transition__layer page-transition__layer--${layer}`}
-              initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-              animate={{ clipPath: clip }}
-              transition={phase === "idle" ? { duration: 0 } : { duration: DURATION, ease: EASE, delay: delay(i, layer) }}
-              onAnimationComplete={() => {
-                // the trailing layer of the last strip finishes last
-                const trailing = phase === "reveal" ? "dark" : "light";
-                if (i === last && layer === trailing) done();
-              }}
-            >
-              {layer === "light" && (
-                // one full-screen label per strip, shifted so the pieces line up into one word
-                <span className="page-transition__brand mono" style={{ left: `${(-i * 100) / strips}vw` }}>
-                  {site.name}
-                </span>
-              )}
-            </motion.div>
-          ))}
-        </div>
-      ))}
+      {/* every dark layer sits under every light layer */}
+      <div className="page-transition__plane">{layers("dark")}</div>
+      <div className="page-transition__plane">{layers("light")}</div>
     </div>
   );
 }
