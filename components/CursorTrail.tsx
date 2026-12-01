@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Item = { id: number; x: number; y: number; src: string };
 
-/* Image trail following the cursor (footer). frequency ≈ images per ~1000px of travel,
+/* Image trail following the cursor (footer). Pauses over links and buttons. frequency ≈ images per ~1000px of travel,
    visibleFor in seconds. Card 190×240, frame grows from 0.35, image from 1.85. */
 export default function CursorTrail({
   images,
@@ -39,6 +39,11 @@ export default function CursorTrail({
     if (!host || window.matchMedia("(hover: none)").matches) return;
     const threshold = 1000 / frequency;
     const onMove = (e: PointerEvent) => {
+      // like the original: no images over links / buttons, so they never cover what you aim at
+      if ((e.target as Element | null)?.closest?.("a, button")) {
+        last.current = null;
+        return;
+      }
       const r = host.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
