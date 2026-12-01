@@ -1999,12 +1999,22 @@ main.main > * {
   pointer-events: auto;
 }
 .page-transition__strip {
+  position: relative;
   flex: 1 0 0;
   height: 100%;
   margin-right: -1px; /* no hairline gaps between strips */
-  background: var(--text);
+}
+.page-transition__layer {
+  position: absolute;
+  inset: 0;
   transform: scaleY(0);
   transform-origin: 50% 100%;
+}
+.page-transition__layer--dark {
+  background: var(--text);
+}
+.page-transition__layer--light {
+  background: var(--bg);
 }
 
 /* Client logos strip */
@@ -2029,5 +2039,16 @@ main.main > * {
   }
   .logos .ticker__set {
     gap: 72px;
+  }
+}
+
+/* Projects title must stay on one line inside its column */
+@media (min-width: 810px) {
+  .works-hero--split .h1 {
+    font-size: min(128px, 8.6vw);
+    white-space: nowrap;
+  }
+  .cat-list {
+    padding-top: calc(min(128px, 8.6vw) * 0.14);
   }
 }
