@@ -5,7 +5,7 @@
 export type Img = { src: string; w: number; h: number; alt?: string; video?: boolean; pos?: string };
 
 // Industries shown in the Projects page list (only ones that have at least one case)
-export const FILTERS = ["Fintech & Crypto", "AI & SaaS", "Education", "Fashion & Sport", "Marketing"] as const;
+export const FILTERS = ["Fintech & Crypto", "AI & SaaS", "Education", "Automotive", "Food & Hospitality", "Fashion & Sport", "Marketing"] as const;
 export type Filter = (typeof FILTERS)[number];
 
 export type Work = {
@@ -220,6 +220,76 @@ export const works: Work[] = [
     liveUrl: "https://www.cpahome.network/",
     next: ["puma-speedcat-relaunch", "1cpay", "kyiv-school-of-economics"],
     media: [m("cpa-hero.webp", 2880, 2434), m("cpa-team.webp", 2880, 4096)],
+  },
+  {
+    slug: "los-angeles-customs",
+    title: "Los Angeles Customs",
+    by: "Val",
+    order: 9,
+    thumbnail: m("la-cover.webp", 2048, 834, { alt: "Los Angeles Customs brand and website" }),
+    industry: "Automotive",
+    category: "Automotive · Car repair",
+    filters: ["Automotive"],
+    year: "2025",
+    // Source: anpilogov.framer.website/la-customs
+    description:
+      "Los Angeles Customs is a car repair shop in Los Angeles that needed a digital presence reflecting the precision and transparency behind its work. Val designed a bold visual system and a product interface that turn a complex repair process into a clear, trustworthy experience.",
+    deliverables: ["Brand identity", "Web design", "Product interface"],
+    summary:
+      "Reinventing the car repair shop appearance. Restructured services and a simpler interface: 2× faster service discovery and 3× the conversion potential.",
+    next: ["web3hub", "friez-and-burgz", "puma-speedcat-relaunch"],
+    media: [
+      m("la-car.webp", 2048, 1650),
+      m("la-logo.webp", 2048, 809),
+      m("la-services.webp", 2048, 839),
+      m("la-stats.webp", 2048, 1152),
+      m("la-pricing.webp", 2048, 1179),
+    ],
+  },
+  {
+    slug: "web3hub",
+    title: "Web3Hub",
+    by: "Daniel",
+    order: 10,
+    thumbnail: m("web3-hero-full.webp", 2880, 1416, { alt: "Web3Hub website", pos: "0% 50%" }),
+    industry: "Education",
+    category: "Crypto · Education",
+    filters: ["Education"],
+    year: "2026",
+    // Source: sixcat.studio/case-web3hub + Figma frames
+    description:
+      "Web3Hub is a Web3 educational platform without the hype: courses, a community and products used by thousands of people. Daniel designed the website, from the hero with the free core course to the section with the products built around the academy.",
+    deliverables: ["Web design"],
+    summary:
+      "Web3 without the hype. A website for an educational platform whose courses, community and products are used by thousands of people.",
+    next: ["friez-and-burgz", "puma-speedcat-relaunch", "1cpay"],
+    media: [m("web3-products-full.webp", 2880, 1416)],
+  },
+  {
+    slug: "friez-and-burgz",
+    title: "Friez & Burgz",
+    by: "Val",
+    order: 11,
+    thumbnail: m("fb-cover.webp", 2048, 834, { alt: "Friez & Burgz brand identity" }),
+    industry: "Food",
+    category: "Food & Hospitality · Burger brand",
+    filters: ["Food & Hospitality"],
+    year: "2024",
+    // Source: anpilogov.framer.website/frieznburgz
+    description:
+      "Friez & Burgz is a bold burger concept built around energy, flavor and street culture. Together with Sofiia Oswald, Val created a playful visual identity and digital presence designed to make the brand instantly recognisable and highly shareable.",
+    deliverables: ["Brand identity", "Illustration", "Menus & packaging", "Merch"],
+    summary:
+      "Reimagining the modern burger brand. A scalable visual system for menus, packaging and digital promotion: 2.6× brand recognition and stronger social engagement.",
+    next: ["puma-speedcat-relaunch", "los-angeles-customs", "1cpay"],
+    media: [
+      m("fb-stickers.webp", 2048, 1654),
+      m("fb-logo.webp", 2048, 809),
+      m("fb-hoodie.webp", 2048, 839),
+      m("fb-menu.webp", 2048, 1152),
+      m("fb-pattern.webp", 2048, 1179),
+      m("fb-tshirts.webp", 2048, 1179),
+    ],
   },
 ];
 
