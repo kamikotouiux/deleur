@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AllWorks from "@/components/AllWorks";
 import Avatar from "@/components/Avatar";
+import Logos from "@/components/Logos";
 import Footer from "@/components/Footer";
 import { Appear, Parallax, ParallaxMedia, ScrollShift, Ticker } from "@/components/motion";
 import RotorGallery from "@/components/RotorGallery";
@@ -101,6 +102,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Logos />
 
         {/* Gallery */}
         <section className="gallery">

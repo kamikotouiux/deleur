@@ -1567,15 +1567,6 @@ main.main > * {
   aspect-ratio: auto;
 }
 
-/* Gallery now follows About directly (logos block removed): restore the gap */
-.gallery {
-  padding-top: 180px;
-}
-@media (max-width: 809.98px) {
-  .gallery {
-    padding-top: 140px;
-  }
-}
 .next-card .mono {
   white-space: normal;
 }
@@ -1970,9 +1961,6 @@ main.main > * {
   opacity: 0.6;
   line-height: 1;
 }
-.works-grid__cell {
-  display: flex;
-}
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .cat-list {
     padding-top: 13px;
@@ -2017,4 +2005,29 @@ main.main > * {
   background: var(--text);
   transform: scaleY(0);
   transform-origin: 50% 100%;
+}
+
+/* Client logos strip */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text);
+  flex: none;
+}
+.logo svg {
+  display: block;
+  height: var(--logo-h);
+  width: auto;
+}
+.logos .ticker__set {
+  align-items: center;
+  gap: 120px;
+}
+@media (max-width: 809.98px) {
+  .logo svg {
+    height: calc(var(--logo-h) * 0.75);
+  }
+  .logos .ticker__set {
+    gap: 72px;
+  }
 }

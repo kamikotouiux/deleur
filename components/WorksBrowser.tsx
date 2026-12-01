@@ -42,23 +42,21 @@ export default function WorksBrowser({ works }: { works: Work[] }) {
         </div>
       </Appear>
       <section className="works-list">
-        <motion.div layout className="works-grid">
-          <AnimatePresence mode="popLayout" initial={false}>
+        {/* Changing the category fades the whole grid out and the new set in: no cards flying around */}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={active}
+            className="works-grid"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.65, 0, 0.35, 1] }}
+          >
             {shown.map((w, i) => (
-              <motion.div
-                key={w.slug}
-                layout
-                className="works-grid__cell"
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ type: "spring", duration: 0.7, bounce: 0 }}
-              >
-                <WorkCard work={w} priority={i < 2} />
-              </motion.div>
+              <WorkCard key={w.slug} work={w} priority={i < 2} />
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
       </section>
     </>
   );
