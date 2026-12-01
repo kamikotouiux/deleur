@@ -1,14 +1,10 @@
 import Link from "next/link";
 import type { Work } from "@/content/works";
-import tones from "@/content/tag-tones.json";
 import { PlusIcon } from "./ui";
 
 export default function WorkCard({ work, priority = false }: { work: Work; priority?: boolean }) {
   return (
-    <Link
-      href={`/works/${work.slug}`}
-      className={`work-card${(tones as Record<string, string>)[work.thumbnail.src] === "dark" ? " work-card--on-dark" : ""}`}
-    >
+    <Link href={`/works/${work.slug}`} className="work-card">
       <div className="work-card__media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

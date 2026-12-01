@@ -4,11 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/tag-tones.mjs",
     "build": "next build",
     "start": "next start",
-    "media": "node scripts/fetch-media.mjs",
-    "tones": "node scripts/tag-tones.mjs"
+    "media": "node scripts/fetch-media.mjs"
   },
   "dependencies": {
     "lenis": "1.3.29",
