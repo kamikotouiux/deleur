@@ -80,8 +80,8 @@ export default function Home() {
                     <ScrollShift className="exp-row__meta-wrap">
                       <div className="exp-row__meta">
                         <p className="mono">{e.role}</p>
-                        <p className="mono">/</p>
-                        <p className="mono">{e.year}</p>
+                        <p className="mono exp-row__sep">{e.year ? "/" : ""}</p>
+                        <p className="mono exp-row__year">{e.year}</p>
                       </div>
                       <div className="exp-row__dots" aria-hidden>
                         <span />
@@ -133,7 +133,7 @@ export default function Home() {
           </div>
         </section>
 
-        <AllWorks image={site.allWorks.image} />
+        <AllWorks />
       </main>
       <Footer />
     </>

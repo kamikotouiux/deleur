@@ -1579,3 +1579,169 @@ main.main > * {
 .next-card .mono {
   white-space: normal;
 }
+
+/* ==================================================================
+   Round 3 (01.12): white tags, Apple-style continuous corners,
+   sticky founder portraits, contact block
+   ================================================================== */
+
+/* Apple-like "continuous" corners where the browser supports corner-shape.
+   A squircle needs a larger radius to read the same size as a circular one. */
+@supports (corner-shape: squircle) {
+  .work-card,
+  .about__avatar,
+  .gallery__main,
+  .gallery__row > div,
+  .case-thumb,
+  .case-media__item,
+  .next-card__img,
+  .footer__trail > div,
+  .rotor__face,
+  .collage__tile {
+    border-radius: 34px;
+    corner-shape: squircle;
+  }
+  .tag,
+  .work-card__plus {
+    corner-shape: squircle;
+  }
+}
+
+/* Project cards: white tags, 20px inset from the card edge */
+.work-card__content {
+  padding: 20px;
+}
+.tag {
+  background: #fff;
+  color: var(--text);
+  border-radius: 10px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.tags {
+  gap: 4px;
+  overflow: visible;
+}
+.tag__dot {
+  background: var(--text);
+}
+.work-card__plus {
+  background: #fff;
+}
+
+/* About: portraits fill the viewport height (50% each) and stay pinned
+   on the left while the copy + experience list scrolls on the right */
+.about__body {
+  flex-direction: row;
+  align-items: flex-start;
+}
+.about__image {
+  position: sticky;
+  top: 0;
+  flex: 1 0 0;
+  width: auto;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.about__avatar {
+  flex: 1 0 0;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.about__info {
+  flex: 1 0 0;
+  width: auto;
+  padding: 10px 0;
+}
+.exp-row__year:empty,
+.exp-row__sep:empty {
+  display: none;
+}
+@media (max-width: 809.98px) {
+  .about__body {
+    flex-direction: column;
+  }
+  .about__image {
+    position: relative;
+    width: 100%;
+    flex: none;
+    height: auto;
+  }
+  .about__avatar {
+    flex: none;
+    aspect-ratio: 1;
+  }
+  .about__info {
+    width: 100%;
+  }
+}
+
+/* Contact block: e-mail is long, so the big links scale with the viewport */
+.footer__cta {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+.footer-link-text {
+  font-size: min(64px, 5.4vw);
+}
+@media (max-width: 809.98px) {
+  .footer-link-text {
+    font-size: min(32px, 6.4vw);
+  }
+}
+
+/* ALL WORKS: drifting collage of every project + soft light veil for the label */
+.collage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+}
+.collage .ticker__set {
+  gap: 10px;
+}
+.collage__tile {
+  height: 30vh;
+  min-height: 220px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-visual);
+  overflow: hidden;
+  flex: none;
+}
+.collage__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 55% 42% at 50% 50%,
+    rgba(240, 240, 240, 0.96) 0%,
+    rgba(240, 240, 240, 0.82) 45%,
+    rgba(240, 240, 240, 0) 100%
+  );
+}
+@media (max-width: 809.98px) {
+  .collage__tile {
+    height: 22vh;
+    min-height: 150px;
+  }
+  .collage__veil {
+    background: radial-gradient(
+      ellipse 80% 30% at 50% 50%,
+      rgba(240, 240, 240, 0.96) 0%,
+      rgba(240, 240, 240, 0.8) 50%,
+      rgba(240, 240, 240, 0) 100%
+    );
+  }
+}

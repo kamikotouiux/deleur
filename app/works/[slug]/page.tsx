@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import { Appear, ScrollShift } from "@/components/motion";
 import NextCard from "@/components/NextCard";
 import { WhiteButton } from "@/components/ui";
-import { site } from "@/content/site";
 import { getWork, works, type Img } from "@/content/works";
 
 export function generateStaticParams() {
@@ -108,7 +107,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           </div>
         </section>
 
-        <AllWorks image={site.allWorks.image} tall />
+        <AllWorks tall />
       </main>
       <Footer />
     </>

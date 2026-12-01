@@ -1,7 +1,6 @@
 import AllWorks from "@/components/AllWorks";
 import Footer from "@/components/Footer";
 import { WhiteButton } from "@/components/ui";
-import { site } from "@/content/site";
 
 export default function NotFound() {
   return (
@@ -22,7 +21,7 @@ export default function NotFound() {
           </div>
         </section>
         <div className="nf-all-works">
-          <AllWorks image={site.allWorks.image} brightness={0.88} tall />
+          <AllWorks tall />
         </div>
       </main>
       <Footer />

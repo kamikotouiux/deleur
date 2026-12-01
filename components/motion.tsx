@@ -228,11 +228,13 @@ export function Ticker({
   velocity = 100,
   className,
   setClassName,
+  reverse = false,
 }: {
   children: ReactNode;
   velocity?: number;
   className?: string;
   setClassName?: string;
+  reverse?: boolean;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const set = useRef<HTMLDivElement>(null);
@@ -268,7 +270,7 @@ export function Ticker({
           {
             "--shift": `${-shift}px`,
             gap: `${gapPx}px`,
-            animation: duration ? `ticker ${duration}s linear infinite` : undefined,
+            animation: duration ? `ticker ${duration}s linear infinite${reverse ? " reverse" : ""}` : undefined,
           } as CSSProperties
         }
       >

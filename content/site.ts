@@ -13,18 +13,14 @@ export const site = {
     { label: "Projects", href: "/works" },
     { label: "Contact", href: "/#footer" },
   ],
-  // TODO: studio email on a Deléur domain (not bought yet). Until then — Telegram of each founder.
   contactLabel: "Talk about your project",
   footerLinks: [
-    { label: "Write to Daniel", href: "https://t.me/arctiqqa", external: true },
-    { label: "Write to Val", href: "https://t.me/anpilogov_vv", external: true },
+    { label: "kamikotouiux@gmail.com", href: "mailto:kamikotouiux@gmail.com", external: false },
+    { label: "Telegram", href: "https://t.me/arctiqqa", external: true },
   ],
   socials: [
-    { label: "Daniel · LinkedIn", href: "https://www.linkedin.com/in/daniel-kurilenko/" },
-    { label: "Daniel · Portfolio", href: "https://danielkurilenko.com" },
-    { label: "Val · LinkedIn", href: "https://www.linkedin.com/in/anpilogov-vv" },
-    { label: "Val · Behance", href: "https://www.behance.net/vladimir82f8" },
-    { label: "Val · Portfolio", href: "https://anpilogov.framer.website/" },
+    { label: "Daniel Portfolio", href: "https://danielkurilenko.com" },
+    { label: "Val Portfolio", href: "https://anpilogov.framer.website/" },
   ],
   about: {
     // Portraits. Put a file in /public/media and set `src` (e.g. "/media/daniel.jpg") to replace a placeholder.
@@ -36,14 +32,39 @@ export const site = {
       "We create brands, campaigns, websites and digital products with a character of their own. Val and Daniel lead one team from the first conversation to the finished work.",
       "Bring us a launch, a brand ready to be seen differently, or a product experience that needs rethinking. One of us leads your project and stays close to it, from the first call to handover.",
     ],
+    // Facts only: danielkurilenko.com, anpilogov.framer.website (cases + "Clients & Partners"),
+    // punks.design and Val's Notion "Design Punks Cases" (see content/brief.md).
+    // Rows without a year come from client lists where the year isn't stated.
     experience: [
       { company: "Deléur", role: "Co-founders", year: "2026" },
-      { company: "Design Punks", role: "Val · CEO", year: "2023 — now" },
-      { company: "Kyiv School of Economics", role: "Val · Visual system", year: "2023–2025" },
-      { company: "Puma Speedcat", role: "Val · Campaign", year: "2024" },
-      { company: "ProxyShard", role: "Daniel · Product & web", year: "2025–2026" },
-      { company: "Curvo AI", role: "Daniel · Product & web", year: "2025–2026" },
       { company: "1Cpay", role: "Daniel · Web design", year: "2026" },
+      { company: "Web3Hub", role: "Daniel · Web design", year: "2026" },
+      { company: "CPA Home", role: "Daniel · Web design", year: "2026" },
+      { company: "Prism", role: "Val · Product design & design system", year: "2026" },
+      { company: "ProxyShard", role: "Daniel · Product & web design", year: "2025–2026" },
+      { company: "Curvo AI", role: "Daniel · Product & web design", year: "2025–2026" },
+      { company: "Finoqo", role: "Val · Brand identity & web", year: "2025" },
+      { company: "Los Angeles Customs", role: "Val · Brand identity & web", year: "2025" },
+      { company: "Mobile AI Chat", role: "Daniel · App design", year: "2025" },
+      { company: "Kyiv School of Economics", role: "Val · Visual system", year: "2023–2025" },
+      { company: "Puma", role: "Val · Speedcat relaunch campaign", year: "2024" },
+      { company: "Friez & Burgz", role: "Val · Brand identity", year: "2024" },
+      { company: "Design Punks", role: "Val · CEO, creative studio", year: "2023 — now" },
+      { company: "McDonald's", role: "Val · Client", year: "" },
+      { company: "KFC", role: "Val · Client", year: "" },
+      { company: "Sony", role: "Val · Client", year: "" },
+      { company: "Chery", role: "Val · Client", year: "" },
+      { company: "Havas", role: "Val · Partner agency", year: "" },
+      { company: "MIT", role: "Val · Client", year: "" },
+      { company: "Swiss Confederation", role: "Val · Client", year: "" },
+      { company: "EBRD", role: "Val · Client", year: "" },
+      { company: "Ministry of Economy of Ukraine", role: "Val · Client", year: "" },
+      { company: "Ice Hockey Federation of Ukraine", role: "Val · Web & posters", year: "" },
+      { company: "Ukrposhta", role: "Val · Client, via Design Punks", year: "" },
+      { company: "Dynamo Kyiv", role: "Val · Motion & identity", year: "" },
+      { company: "Solidgate", role: "Val · Landing page", year: "" },
+      { company: "Poseidon Automotive", role: "Val · Web design", year: "" },
+      { company: "AIN Start Conference", role: "Val · Motion & posters", year: "" },
     ],
   },
   // Home gallery: work outside the 8 selected cases, to show range.
@@ -75,10 +96,6 @@ export const site = {
     "App design",
     "Design systems",
   ],
-  allWorks: {
-    // Light image so the dark ALL WORKS label stays readable after the palette inversion.
-    image: "/media/DXLFvDmQUxr5KpI0vbsrHbZ7TM.webp",
-  },
   trail: [
     "/media/877A213NQfwwNiWJ6sCvcsuDUys.webp",
     "/media/D5lbrth1VCzShernFD2iNvZmM.webp",
