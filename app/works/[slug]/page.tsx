@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AllWorks from "@/components/AllWorks";
 import Footer from "@/components/Footer";
+import MaskReveal from "@/components/MaskReveal";
 import { Appear, ScrollShift } from "@/components/motion";
 import NextCard from "@/components/NextCard";
 import { WhiteButton } from "@/components/ui";
@@ -18,14 +19,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function MediaItem({ img }: { img: Img }) {
   return (
-    <div className="case-media__item" style={{ aspectRatio: `${img.w} / ${img.h}` }}>
+    <MaskReveal className="case-media__item" style={{ aspectRatio: `${img.w} / ${img.h}` }}>
       {img.video ? (
         <video className="cover" src={img.src} autoPlay loop muted playsInline preload="metadata" />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img className="cover" src={img.src} alt={img.alt ?? ""} width={img.w} height={img.h} loading="lazy" decoding="async" />
       )}
-    </div>
+    </MaskReveal>
   );
 }
 
