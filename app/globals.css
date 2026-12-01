@@ -1831,11 +1831,8 @@ main.main > * {
   transition: transform 0.3s var(--ease-card);
 }
 @media (hover: hover) {
-  .experience:has(.exp-row--link:hover) .exp-row {
+  .experience:has(.exp-row--link:hover) .exp-row:not(:hover) {
     opacity: 0.35;
-  }
-  .experience .exp-row--link:hover {
-    opacity: 1;
   }
   .exp-row--link:hover .exp-row__arrow {
     transform: translate(3px, -3px);
