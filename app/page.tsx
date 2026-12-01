@@ -146,7 +146,7 @@ export default function Home() {
         <section className="numbers">
           <p className="mono mono--dim numbers__mobile-title">Numbers</p>
           <ScrollShift className="numbers__grid" y={40} spring={{ stiffness: 120, damping: 26, mass: 1 }}>
-            {site.numbers.map((n) => (
+            {[...site.numbers, { value: String(site.services.length), label: "Disciplines" }].map((n) => (
               <div className="num-card hairline-left" key={n.label}>
                 <ScrollShift y={60} opacity={0.6}>
                   <h4 className="number">{n.value}</h4>

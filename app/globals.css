@@ -937,7 +937,7 @@ main.main > * {
 /* every other service is grey; set on the children because the scroll-in motion
    writes an inline opacity on .service__inner itself */
 .service--dim .service__inner > * {
-  opacity: 0.4;
+  opacity: 0.64;
 }
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .services__list {
