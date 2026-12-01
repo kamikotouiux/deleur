@@ -2092,3 +2092,62 @@ main.main > * {
   white-space: nowrap;
   border: 0;
 }
+
+/* Progressive background blur under the nav (Figma "Deleur-Website": 136px strip, background blur
+   12px at the top fading to 0 at the bottom). Browsers have no progressive backdrop blur, so it is
+   a stack of layers, each blurring only its own band (masked) with overlapping fades: no steps,
+   no compounding. Sits under the nav, below the footer (z 10) so the contact screen stays clean. */
+.nav-blur {
+  position: fixed;
+  top: 0;
+  /* wider than the screen so the blur never samples empty space at the edges (light halo) */
+  left: -32px;
+  right: -32px;
+  height: 136px;
+  z-index: 8;
+  pointer-events: none;
+}
+.nav-blur > i {
+  position: absolute;
+  inset: 0;
+}
+.nav-blur > i:nth-child(1) {
+  backdrop-filter: blur(11.1px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 12.5%, transparent 25.0%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 12.5%, transparent 25.0%);
+}
+.nav-blur > i:nth-child(2) {
+  backdrop-filter: blur(9.4px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0.0%, #000 12.5%, #000 25.0%, transparent 37.5%);
+  mask-image: linear-gradient(to bottom, transparent 0.0%, #000 12.5%, #000 25.0%, transparent 37.5%);
+}
+.nav-blur > i:nth-child(3) {
+  backdrop-filter: blur(7.7px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 12.5%, #000 25.0%, #000 37.5%, transparent 50.0%);
+  mask-image: linear-gradient(to bottom, transparent 12.5%, #000 25.0%, #000 37.5%, transparent 50.0%);
+}
+.nav-blur > i:nth-child(4) {
+  backdrop-filter: blur(6.0px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 25.0%, #000 37.5%, #000 50.0%, transparent 62.5%);
+  mask-image: linear-gradient(to bottom, transparent 25.0%, #000 37.5%, #000 50.0%, transparent 62.5%);
+}
+.nav-blur > i:nth-child(5) {
+  backdrop-filter: blur(4.3px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 37.5%, #000 50.0%, #000 62.5%, transparent 75.0%);
+  mask-image: linear-gradient(to bottom, transparent 37.5%, #000 50.0%, #000 62.5%, transparent 75.0%);
+}
+.nav-blur > i:nth-child(6) {
+  backdrop-filter: blur(2.6px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 50.0%, #000 62.5%, #000 75.0%, transparent 87.5%);
+  mask-image: linear-gradient(to bottom, transparent 50.0%, #000 62.5%, #000 75.0%, transparent 87.5%);
+}
+.nav-blur > i:nth-child(7) {
+  backdrop-filter: blur(0.9px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 62.5%, #000 75.0%, #000 87.5%, transparent 100.0%);
+  mask-image: linear-gradient(to bottom, transparent 62.5%, #000 75.0%, #000 87.5%, transparent 100.0%);
+}
+@media (max-width: 809.98px) {
+  .nav-blur {
+    height: 96px;
+  }
+}

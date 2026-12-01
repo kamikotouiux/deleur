@@ -39,8 +39,13 @@ export default function CursorTrail({
     if (!host || window.matchMedia("(hover: none)").matches) return;
     const threshold = 1000 / frequency;
     const onMove = (e: PointerEvent) => {
-      // like the original: no images over links / buttons, so they never cover what you aim at
-      if ((e.target as Element | null)?.closest?.("a, button")) {
+      // like the original: no images over links / buttons and the "Talk about your project" label.
+      // Checked by geometry: some of these have pointer-events: none, so e.target is the footer.
+      const over = Array.from(host.querySelectorAll("a, button, .available")).some((el) => {
+        const b = el.getBoundingClientRect();
+        return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
+      });
+      if (over) {
         last.current = null;
         return;
       }

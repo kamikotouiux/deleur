@@ -7,6 +7,12 @@ import { Flip } from "./ui";
 
 export default function Nav() {
   return (
+    <>
+    <div className="nav-blur" aria-hidden>
+      {Array.from({ length: 7 }, (_, i) => (
+        <i key={i} />
+      ))}
+    </div>
     <motion.nav
       className="nav"
       initial={{ opacity: 0, y: -320 }}
@@ -30,5 +36,6 @@ export default function Nav() {
         </ul>
       </div>
     </motion.nav>
+    </>
   );
 }
