@@ -34,7 +34,7 @@ export default function Home() {
         {/* Works */}
         <Appear as="section" className="works-section">
           <div className="works-grid">
-            {worksSorted.map((w, i) => (
+            {worksSorted.filter((w) => !w.hideOnHome).map((w, i) => (
               <WorkCard key={w.slug} work={w} priority={i < 2} />
             ))}
           </div>

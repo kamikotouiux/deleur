@@ -23,6 +23,7 @@ export type Work = {
   summary: string; // one-line outcome
   liveUrl?: string; // "Visit website" is hidden when empty
   next: string[]; // slugs for "More works"
+  hideOnHome?: boolean; // keep the home grid even; still on /works
   media: Img[]; // full-width, natural aspect ratio
 };
 
@@ -192,6 +193,7 @@ export const works: Work[] = [
     deliverables: ["Brand identity", "Web design", "Product interface"],
     summary:
       "Complex payments, made approachable. A brand and web experience that speaks of reliability, global scale and financial precision — without the jargon.",
+    hideOnHome: true, // home grid needs an even count
     liveUrl: "https://finoqo.framer.website/",
     next: ["cpa-home", "puma-speedcat-relaunch", "1cpay"],
     media: [
