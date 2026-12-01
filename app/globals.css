@@ -1895,3 +1895,12 @@ main.main > * {
 .work-card__plus {
   backdrop-filter: blur(24px) saturate(150%);
 }
+
+/* Pinned portraits: same 5px inset from the viewport edges as on the left */
+@media (min-width: 810px) {
+  .about__image {
+    top: 5px;
+    height: calc(100vh - 10px);
+    height: calc(100svh - 10px);
+  }
+}
