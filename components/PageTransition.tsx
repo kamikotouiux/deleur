@@ -3,19 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "motion/react";
+import BlurText from "./BlurText";
+import { site } from "@/content/site";
 
-/* Page transition: three strips, each made of two layers. On cover the black layer rises
+/* Page transition: narrow strips (12 on desktop, 6 on phones), each made of two layers. On cover the black layer rises
    from the bottom and the background-coloured layer chases it and overlaps it, so the screen
    ends up blank; the route changes underneath. On reveal the light layer lifts away first and
    the black one trails behind it, leaving a black edge sweeping off the top.
+   While the screen is blank, the studio name blurs in at the centre.
    Only ordinary internal links to another path use it. External links, anchors, same-page
    links, new-tab / modified clicks, downloads and Back / Forward navigate as usual. */
 
-const STRIPS = 3;
+const STRIPS_DESKTOP = 12;
+const STRIPS_PHONE = 6;
 const DURATION = 0.6; // per layer, seconds
-const STAGGER = 0.07; // between strips, seconds
-const CHASE = 0.14; // delay of the second layer behind the first, seconds
-const PAUSE = 120; // fully covered before reveal, ms
+const STAGGER = 0.025; // between strips, seconds
+const CHASE = 0.12; // delay of the second layer behind the first, seconds
+const HOLD = 650; // minimum time fully covered, so the name can be read, ms
 const EASE = [0.83, 0, 0.17, 1] as const; // easeInOutQuint
 const FAILSAFE = 4000; // reveal anyway if the route never changes, ms
 
@@ -27,6 +31,23 @@ export default function PageTransition() {
   const [phase, setPhase] = useState<Phase>("idle");
   const target = useRef<string | null>(null);
   const fromPath = useRef(pathname);
+  const coveredAt = useRef(0);
+  const [strips, setStrips] = useState(STRIPS_DESKTOP);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 809.98px)");
+    const set = () => setStrips(mq.matches ? STRIPS_PHONE : STRIPS_DESKTOP);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
+
+  // expose the phase so in-view text effects can wait for the reveal
+  useEffect(() => {
+    document.documentElement.dataset.pt = phase;
+    if (phase === "covered") coveredAt.current = performance.now();
+    if (phase === "reveal") window.dispatchEvent(new Event("pt:reveal"));
+  }, [phase]);
 
   // Intercept clicks before Next's <Link> handles them
   useEffect(() => {
@@ -63,12 +84,13 @@ export default function PageTransition() {
   useEffect(() => {
     if (phase !== "covered" || pathname === fromPath.current) return;
     window.scrollTo(0, 0);
-    const t = window.setTimeout(() => setPhase("reveal"), PAUSE);
+    const wait = Math.max(0, HOLD - (performance.now() - coveredAt.current));
+    const t = window.setTimeout(() => setPhase("reveal"), wait);
     return () => window.clearTimeout(t);
   }, [pathname, phase]);
 
   const shown = phase === "cover" || phase === "covered";
-  const last = STRIPS - 1;
+  const last = strips - 1;
   const origin = phase === "reveal" ? "50% 0%" : "50% 100%";
   // cover: black first, light second; reveal: light first, black second
   const delay = (i: number, layer: "dark" | "light") =>
@@ -83,7 +105,7 @@ export default function PageTransition() {
 
   return (
     <div className={`page-transition${phase === "idle" ? "" : " page-transition--active"}`} aria-hidden>
-      {Array.from({ length: STRIPS }, (_, i) => (
+      {Array.from({ length: strips }, (_, i) => (
         <div key={i} className="page-transition__strip">
           {(["dark", "light"] as const).map((layer) => (
             <motion.div
@@ -102,6 +124,9 @@ export default function PageTransition() {
           ))}
         </div>
       ))}
+      <div className={`page-transition__brand${phase === "covered" ? " is-on" : ""}`}>
+        <BlurText text={site.name} show={phase === "covered"} stagger={0.05} />
+      </div>
     </div>
   );
 }

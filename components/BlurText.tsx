@@ -11,23 +11,34 @@ export default function BlurText({
   stagger = 0.018, // s between letters
   maxDelay = 0.6, // s, cap so long lines don't crawl
   delay = 0,
+  show,
 }: {
   text: string;
   className?: string;
   stagger?: number;
   maxDelay?: number;
   delay?: number;
+  /** control it from outside instead of the viewport */
+  show?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
+    if (show !== undefined) return;
     const el = ref.current;
     if (!el) return;
+    // While a page transition covers the screen, wait for the reveal so the effect is seen
+    const covered = () => /^(cover|covered)$/.test(document.documentElement.dataset.pt ?? "");
+    const start = () => {
+      if (!covered()) return setInView(true);
+      const go = () => setInView(true);
+      window.addEventListener("pt:reveal", go, { once: true });
+    };
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          setInView(true);
+          start();
           io.disconnect();
         }
       },
@@ -35,12 +46,12 @@ export default function BlurText({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [show]);
 
   let n = 0;
   const words = text.split(" ");
   return (
-    <span ref={ref} className={`blur-text${inView ? " is-in" : ""}${className ? ` ${className}` : ""}`}>
+    <span ref={ref} className={`blur-text${(show ?? inView) ? " is-in" : ""}${className ? ` ${className}` : ""}`}>
       <span className="sr-only">{text}</span>
       <span aria-hidden>
         {words.map((word, w) => (

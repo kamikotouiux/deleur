@@ -2117,3 +2117,30 @@ main.main > * {
   white-space: nowrap;
   border: 0;
 }
+
+/* Studio name in the middle of the blank screen during a page transition */
+.page-transition__brand {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font-size: min(96px, 11vw);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.page-transition__brand.is-on {
+  opacity: 1;
+}
+.page-transition__brand .blur-text__char {
+  filter: blur(16px);
+}
+.page-transition__brand .is-in .blur-text__char {
+  filter: blur(0);
+}

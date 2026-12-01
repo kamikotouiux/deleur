@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AllWorks from "@/components/AllWorks";
 import Footer from "@/components/Footer";
-import { Appear } from "@/components/motion";
-import BlurText from "@/components/BlurText";
+import { Appear, ScrollShift } from "@/components/motion";
 import NextCard from "@/components/NextCard";
 import { WhiteButton } from "@/components/ui";
 import { getWork, works, type Img } from "@/content/works";
@@ -41,9 +40,9 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         <Appear as="section" className="case-hero">
           <div className="case-hero__spacer" />
           <div className="case-info">
-            <h1 className="h2">
-              <BlurText text={work.title} stagger={0.03} />
-            </h1>
+            <ScrollShift>
+              <h1 className="h2">{work.title}</h1>
+            </ScrollShift>
             <div className="case-tags">
               <div>
                 <span className="pill mono">{work.year}</span>
