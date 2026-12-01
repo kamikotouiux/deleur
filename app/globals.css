@@ -1899,16 +1899,10 @@ main.main > * {
 }
 
 /* Tags over a dark cover (content/tag-tones.json, from scripts/tag-tones.mjs):
-   light frosted glass with dark text, readable over anything */
+   still black glass, but denser and with a hairline edge so the chip reads against the dark image */
 .work-card--on-dark .tag {
-  background: rgba(240, 240, 240, 0.78);
-  color: var(--text);
-}
-.work-card--on-dark .tag .mono {
-  color: var(--text);
-}
-.work-card--on-dark .tag__dot {
-  background: var(--text);
+  background: rgba(10, 10, 10, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
 /* Projects page (variant 4): title on the left column, industry list on the second column
