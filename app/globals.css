@@ -1745,3 +1745,11 @@ main.main > * {
     );
   }
 }
+
+/* ALL WORKS on a dark video: keep the label white */
+.all-works--on-dark .magnify {
+  color: #fff;
+}
+.all-works--on-dark {
+  background: #000;
+}
