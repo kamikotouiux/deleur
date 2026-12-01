@@ -80,7 +80,8 @@ export const site = {
   },
   // Home gallery: work outside the 8 selected cases, to show range.
   gallery: {
-    main: { src: "/media/HA500byyGPjqSIZH3uhKHgV8w18-poster.jpg", video: "/media/HA500byyGPjqSIZH3uhKHgV8w18.mp4", alt: "Puma Speedcat relaunch campaign" },
+    // a still, not a video: the ALL WORKS block at the end already plays one
+    main: { src: "/media/qPsSUlQDhbHbZGuzRvTlQ7GxHA.webp", video: undefined as string | undefined, alt: "Puma Speedcat relaunch campaign" },
     images: [
       { src: "/media/MNMvFK9eEaNdVqcSlsWeDt1FI.webp", alt: "Kyiv School of Economics merch" },
       { src: "/media/LfRA2C7QiqTI569F36R3pKsAwZs.webp", alt: "Prism app" },
@@ -97,6 +98,14 @@ export const site = {
     "/media/cpay-cards.webp",
     "/media/curvo-4.webp",
     "/media/web3-hero.webp",
+  ],
+  // Numbers block. Placeholders counted from this site's own content (Works rows, cases,
+  // services, cities); replace with the figures you want to show.
+  numbers: [
+    { value: "30+", label: "Brands & products" },
+    { value: "8", label: "Selected cases" },
+    { value: "11", label: "Disciplines" },
+    { value: "2", label: "Cities" },
   ],
   services: [
     "Brand identity",

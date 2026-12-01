@@ -47,6 +47,7 @@ uniform float uNoise;
 uniform float uNoiseBlend;
 uniform float uScale;
 uniform vec2 uOrigin;
+uniform float uBrightness;
 varying vec2 vUv;
 
 const float PI2 = 6.28318530718;
@@ -95,7 +96,7 @@ void main() {
   vec2 tc = (vUv - 0.5) * ratio + 0.5;
 
   if (uBlur <= 0.0) {
-    gl_FragColor = texture2D(uTexture, tc);
+    gl_FragColor = vec4(texture2D(uTexture, tc).rgb * uBrightness, 1.0);
     return;
   }
 
@@ -161,7 +162,7 @@ void main() {
     if (blendMode > 0) noiseStrength *= calculateNoiseLuminanceFactor(luminance, blendMode);
     channelColors = clamp(channelColors + vec3(finalNoise * noiseStrength * 0.1), 0.0, 1.0);
   }
-  gl_FragColor = vec4(channelColors, 1.0);
+  gl_FragColor = vec4(channelColors * uBrightness, 1.0);
 }`;
 
 function compile(gl: WebGLRenderingContext, type: number, src: string) {
@@ -194,6 +195,7 @@ export default function UnfocusedMedia({
   const canvas = useRef<HTMLCanvasElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
   const [webgl, setWebgl] = useState(true);
+  const [sharp, setSharp] = useState(false); // near focus: show the plain video, GPU idle
   const { y, scale } = useMediaParallax(wrap, parallax);
 
   useEffect(() => {
@@ -245,7 +247,9 @@ export default function UnfocusedMedia({
       noiseBlend: u("uNoiseBlend"),
       scale: u("uScale"),
       origin: u("uOrigin"),
+      brightness: u("uBrightness"),
     };
+    gl.uniform1f(U.brightness, brightness);
     gl.uniform1f(U.falloff, SETTINGS.falloff);
     gl.uniform1f(U.falloffType, SETTINGS.falloffType);
     gl.uniform1f(U.angle, SETTINGS.angle);
@@ -261,16 +265,31 @@ export default function UnfocusedMedia({
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: "200px 0px" });
     io.observe(c);
 
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const r = c.getBoundingClientRect();
-      c.width = Math.max(1, Math.round(r.width * dpr));
-      c.height = Math.max(1, Math.round(r.height * dpr));
+    // The blur is rendered at reduced resolution (it is blurred anyway), stepping up as it
+    // sharpens; uPanelSize stays the CSS size so the blur radius looks the same at any step.
+    let cssW = 1;
+    let cssH = 1;
+    let res = 0;
+    const setRes = (r: number) => {
+      if (r === res) return;
+      res = r;
+      c.width = Math.max(1, Math.round(cssW * r));
+      c.height = Math.max(1, Math.round(cssH * r));
       gl.viewport(0, 0, c.width, c.height);
+    };
+    const resize = () => {
+      const r = c.getBoundingClientRect();
+      cssW = r.width;
+      cssH = r.height;
+      const keep = res || 0.35;
+      res = 0;
+      setRes(keep);
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(c);
+    let lastFrameTime = -1;
+    let isSharp = false;
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
@@ -292,10 +311,24 @@ export default function UnfocusedMedia({
       amount += vel * dt;
       const a = Math.max(0, Math.min(1, amount));
 
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+      // almost in focus: hand over to the plain video and skip all GPU work
+      const nowSharp = a < 0.03;
+      if (nowSharp !== isSharp) {
+        isSharp = nowSharp;
+        setSharp(nowSharp);
+        lastFrameTime = -1;
+      }
+      if (isSharp) return;
+
+      setRes(a > 0.45 ? 0.35 : a > 0.2 ? 0.5 : a > 0.08 ? 0.7 : 1);
+      // upload a video frame only when it changed (video ~30fps, screen 60–120fps)
+      if (v.currentTime !== lastFrameTime) {
+        lastFrameTime = v.currentTime;
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+      }
       gl.uniform2f(U.media, v.videoWidth, v.videoHeight);
-      gl.uniform2f(U.panel, c.width, c.height);
+      gl.uniform2f(U.panel, cssW, cssH);
       gl.uniform1f(U.blur, SETTINGS.blur * a);
       gl.uniform1f(U.dispersion, SETTINGS.dispersion * a);
       gl.uniform1f(U.noise, SETTINGS.noise * a);
@@ -310,11 +343,11 @@ export default function UnfocusedMedia({
       ro.disconnect();
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [section]);
+  }, [section, brightness]);
 
   return (
     <div ref={wrap} className={className} style={{ overflow: "hidden", ...style }}>
-      <motion.div style={{ position: "absolute", inset: 0, y, scale, filter: brightness !== 1 ? `brightness(${brightness})` : undefined }}>
+      <motion.div style={{ position: "absolute", inset: 0, y, scale }}>
         <video
           ref={vid}
           className="cover"
@@ -325,9 +358,22 @@ export default function UnfocusedMedia({
           muted
           playsInline
           preload="auto"
-          style={{ position: "absolute", inset: 0, opacity: webgl ? 0 : 1 }}
+          style={{ position: "absolute", inset: 0, filter: brightness !== 1 ? `brightness(${brightness})` : undefined }}
         />
-        {webgl && <canvas ref={canvas} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} />}
+        {webgl && (
+          <canvas
+            ref={canvas}
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              display: "block",
+              opacity: sharp ? 0 : 1,
+              transition: "opacity 0.25s ease",
+            }}
+          />
+        )}
       </motion.div>
     </div>
   );

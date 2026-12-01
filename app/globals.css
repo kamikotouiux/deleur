@@ -1534,15 +1534,6 @@ main.main > * {
   }
 }
 
-/* Numbers block removed (no confirmed figures) — keep the breathing room it gave before ALL WORKS */
-.services {
-  margin-bottom: 300px;
-}
-@media (max-width: 809.98px) {
-  .services {
-    margin-bottom: 140px;
-  }
-}
 /* Experience roles can be long: let them wrap on the right instead of overflowing */
 .exp-row {
   gap: 20px;
