@@ -1,4 +1,6 @@
+import Link from "next/link";
 import AllWorks from "@/components/AllWorks";
+import Avatar from "@/components/Avatar";
 import Footer from "@/components/Footer";
 import { Appear, Parallax, ParallaxMedia, ScrollShift, Ticker } from "@/components/motion";
 import RotorGallery from "@/components/RotorGallery";
@@ -45,19 +47,9 @@ export default function Home() {
           </Ticker>
           <div className="about__body">
             <div className="about__image">
-              {site.about.avatars.map((a) =>
-                a.src ? (
-                  <ParallaxMedia key={a.label} className="about__avatar" src={a.src} alt={a.alt} parallax={15} />
-                ) : (
-                  <div key={a.label} className="about__avatar">
-                    <div className="avatar-placeholder">
-                      <p className="mono">{a.label}</p>
-                      <p className="mono mono--dim">{a.role}</p>
-                      <p className="mono mono--dim">Portrait — placeholder</p>
-                    </div>
-                  </div>
-                ),
-              )}
+              {site.about.avatars.map((a) => (
+                <Avatar key={a.label} className="about__avatar" photo={a.photo} letters={a.letters} alt={a.alt} accent={site.about.avatarAccent} bg={site.about.avatarBg} />
+              ))}
             </div>
             <div className="about__info">
               <div className="about__desc">
@@ -72,25 +64,39 @@ export default function Home() {
                   <span className="dot dot--dim" style={{ width: 6, height: 6 }} />
                   <p className="mono">Experience</p>
                 </div>
-                {site.about.experience.map((e) => (
-                  <div className="exp-row hairline-top" key={e.company}>
-                    <ScrollShift>
-                      <h3 className="h3">{e.company}</h3>
-                    </ScrollShift>
-                    <ScrollShift className="exp-row__meta-wrap">
-                      <div className="exp-row__meta">
-                        <p className="mono">{e.role}</p>
-                        <p className="mono exp-row__sep">{e.year ? "/" : ""}</p>
-                        <p className="mono exp-row__year">{e.year}</p>
-                      </div>
-                      <div className="exp-row__dots" aria-hidden>
-                        <span />
-                        <span />
-                        <span />
-                      </div>
-                    </ScrollShift>
-                  </div>
-                ))}
+                {site.about.experience.map((e) => {
+                  const inner = (
+                    <>
+                      <ScrollShift>
+                        <h3 className="h3">
+                          {e.company}
+                          {e.slug && <span className="exp-row__arrow" aria-hidden>↗</span>}
+                        </h3>
+                      </ScrollShift>
+                      <ScrollShift className="exp-row__meta-wrap">
+                        <div className="exp-row__meta">
+                          <p className="mono">{e.role}</p>
+                          <p className="mono exp-row__sep">{e.year ? "/" : ""}</p>
+                          <p className="mono exp-row__year">{e.year}</p>
+                        </div>
+                        <div className="exp-row__dots" aria-hidden>
+                          <span />
+                          <span />
+                          <span />
+                        </div>
+                      </ScrollShift>
+                    </>
+                  );
+                  return e.slug ? (
+                    <Link href={`/works/${e.slug}`} className="exp-row exp-row--link hairline-top" key={e.company}>
+                      {inner}
+                    </Link>
+                  ) : (
+                    <div className="exp-row hairline-top" key={e.company}>
+                      {inner}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -1762,3 +1762,201 @@ main.main > * {
   display: flex;
   gap: 2px;
 }
+
+/* ==================================================================
+   Round 4 (01.12): dark glass tags, layered founder avatars,
+   clickable experience, Projects filters, quieter "More works"
+   ================================================================== */
+
+/* Card tags: square, dark translucent glass, white text.
+   55% near-black keeps white text at ~4.7:1 even over a white image. */
+.tag {
+  background: rgba(18, 18, 18, 0.55);
+  color: #fff;
+  border-radius: 0;
+  corner-shape: round;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+.tag .mono {
+  color: #fff;
+}
+.tag__dot {
+  background: #fff;
+}
+.work-card__plus {
+  background: rgba(18, 18, 18, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Founder avatars: background colour + masked initial + polaroid */
+.avatar {
+  position: relative;
+  overflow: hidden;
+  background: var(--avatar-bg, #dcdcdc);
+}
+.avatar__letters {
+  position: absolute;
+  inset: 0;
+  background: var(--avatar-accent, #f24822);
+  -webkit-mask: var(--avatar-letters) center / cover no-repeat;
+  mask: var(--avatar-letters) center / cover no-repeat;
+}
+.avatar__photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 76%;
+  max-width: 88%;
+  width: auto;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  transition: transform 0.6s var(--ease-card);
+}
+.avatar:hover .avatar__photo {
+  transform: translate(-50%, -50%) rotate(-3deg) scale(1.03);
+}
+.about__avatar.avatar {
+  overflow: hidden;
+}
+
+/* Experience: rows with a case page are links */
+.exp-row--link {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+.exp-row__arrow {
+  display: inline-block;
+  margin-left: 0.25em;
+  font-size: 0.55em;
+  vertical-align: super;
+  transition: transform 0.3s var(--ease-card);
+}
+@media (hover: hover) {
+  .experience:has(.exp-row--link:hover) .exp-row {
+    opacity: 0.35;
+  }
+  .experience .exp-row--link:hover {
+    opacity: 1;
+  }
+  .exp-row--link:hover .exp-row__arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Case page: the first full-width visual has square corners */
+.case-thumb {
+  border-radius: 0 !important;
+  corner-shape: round;
+}
+
+/* Projects page: title + filters start on the second grid column */
+.works-head {
+  padding: 160px 5px 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.works-head__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-bottom: 2px;
+}
+.works-head__main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.works-head__title {
+  text-align: left;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  background: rgba(30, 30, 30, 0.06);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.filter:hover {
+  background: rgba(30, 30, 30, 0.12);
+}
+.filter--on,
+.filter--on:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+.filter__count {
+  opacity: 0.5;
+}
+.works-list .works-grid > div {
+  display: flex;
+}
+@media (max-width: 809.98px) {
+  .works-head {
+    grid-template-columns: 1fr;
+    padding-top: 120px;
+    gap: 40px;
+  }
+  .works-head__side {
+    order: 2;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .works-head .h1 {
+    font-size: 64px;
+  }
+}
+
+/* More works: landscape previews, one-line captions */
+.more-works__cards {
+  min-width: 0;
+}
+.next-card {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  gap: 10px;
+}
+.next-card__img {
+  aspect-ratio: 16 / 10;
+}
+.next-card__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.next-card .next-card__title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.next-card__caption .mono--dim {
+  white-space: nowrap;
+  flex: none;
+}
+.more-works__cards {
+  gap: 20px;
+}
+@media (max-width: 809.98px) {
+  .more-works__cards {
+    gap: 8px;
+  }
+  .next-card__caption .mono--dim {
+    display: none;
+  }
+}

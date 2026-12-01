@@ -4,6 +4,9 @@
 
 export type Img = { src: string; w: number; h: number; alt?: string; video?: boolean; pos?: string };
 
+export const FILTERS = ["Branding", "Campaigns", "Websites", "Product"] as const;
+export type Filter = (typeof FILTERS)[number];
+
 export type Work = {
   slug: string;
   title: string;
@@ -12,6 +15,7 @@ export type Work = {
   thumbnail: Img; // card + case hero
   industry: string; // tag on cards (short)
   category: string; // full category line from the brief
+  filters: Filter[]; // chips on the Projects page
   year: string;
   description: string;
   deliverables: string[];
@@ -23,7 +27,6 @@ export type Work = {
 
 const m = (file: string, w: number, h: number, extra: Partial<Img> = {}): Img => ({ src: `/media/${file}`, w, h, alt: "", ...extra });
 const v = (file: string, w: number, h: number): Img => m(file, w, h, { video: true });
-const top = "50% 0%"; // Daniel's screenshots are full pages: crop from the top
 
 export const works: Work[] = [
   {
@@ -34,11 +37,13 @@ export const works: Work[] = [
     thumbnail: m("iGl74nh3OXUf3qaCfzlrHcFl8wg.webp", 2048, 834, { alt: "Puma Speedcat relaunch campaign" }),
     industry: "Campaign",
     category: "Sportswear · Campaign",
+    filters: ["Campaigns"],
     year: "2024",
     description:
       "For the Puma Speedcat relaunch, the campaign was built on an unexpected idea: speed begins with a pause. Val contributed to the campaign concept and creative direction, shaping the central message and the visual storytelling. The relaunch ran as a national campaign on billboards and digital screens, starring Nadya Dorofeeva.",
     deliverables: ["Campaign concept", "Creative direction", "Visual storytelling"],
-    summary: "Speed begins with a pause.",
+    summary:
+      "Speed begins with a pause. A national relaunch for the Puma Speedcat starring Nadya Dorofeeva — one unexpected idea, carried across billboards and digital screens.",
     // TODO: link to the campaign itself
     next: ["1cpay", "kyiv-school-of-economics", "curvo-ai"],
     media: [
@@ -54,22 +59,24 @@ export const works: Work[] = [
     title: "1Cpay",
     by: "Daniel",
     order: 2,
-    thumbnail: m("cpay-hero-2x.avif", 2880, 2324, { pos: top, alt: "1Cpay website" }),
+    thumbnail: m("cpay-cover.webp", 2880, 2094, { alt: "1Cpay website" }),
     industry: "Fintech",
     category: "Fintech · Crypto banking",
+    filters: ["Websites"],
     year: "2026",
     description:
       "1Cpay is a crypto banking platform that keeps crypto and fiat in one account. Daniel designed the website: a landing page built around the 1Cpay Visa card, crypto-to-fiat exchange, IBAN and crypto swap, a real-time ledger with cards, and a three-step onboarding — create an account, get verified, fund and use.",
     deliverables: ["Web design"],
-    summary: "Crypto and fiat, one account.",
+    summary:
+      "Crypto and fiat in one account. A website for a crypto banking platform: KYC/KYB once, cards and IBANs, and a three-step path from sign-up to spending.",
     // TODO: live site
     next: ["kyiv-school-of-economics", "curvo-ai", "prism"],
     media: [
-      m("cpay-hero-2x.avif", 2880, 2324),
-      m("cpay-products-2x.avif", 2880, 2838),
-      m("cpay-cards-2x.avif", 2400, 1144),
-      m("cpay-steps-2x.avif", 2560, 1968),
-      m("cpay-cta-2x.avif", 2400, 1144),
+      m("cpay-hero.webp", 2880, 2160),
+      m("cpay-products.webp", 2880, 2838),
+      m("cpay-cards.webp", 2400, 1144),
+      m("cpay-steps.webp", 2560, 1968),
+      m("cpay-cta.webp", 2400, 1144),
     ],
   },
   {
@@ -80,11 +87,13 @@ export const works: Work[] = [
     thumbnail: m("zDcPTp2ZMYie63Qkkl7FSdiU.webp", 2048, 834, { alt: "Kyiv School of Economics visual system" }),
     industry: "Education",
     category: "Education · Advertising",
+    filters: ["Branding", "Campaigns"],
     year: "2023–2025",
     description:
       "Kyiv School of Economics needed a contemporary visual language to speak to a new generation of students. Val developed a flexible visual system used across advertising campaigns, campus communication and merchandise. It brought different university initiatives under one recognisable brand.",
     deliverables: ["Visual system", "Advertising campaigns", "Campus communication", "Merchandise"],
-    summary: "One visual language for a new generation of students.",
+    summary:
+      "One visual language for a new generation of students. A flexible system that brings advertising, campus communication and merch under one recognisable brand.",
     next: ["curvo-ai", "prism", "proxyshard"],
     media: [
       m("VVlNVDL1p9Styuk4K98j9hrVTRQ.webp", 2048, 809),
@@ -99,22 +108,24 @@ export const works: Work[] = [
     title: "Curvo AI",
     by: "Daniel",
     order: 4,
-    thumbnail: m("curvo-hero-2x.avif", 2880, 2796, { pos: top, alt: "Curvo AI website" }),
+    thumbnail: m("curvo-cover.webp", 2880, 2094, { alt: "Curvo AI website", pos: "0% 50%" }),
     industry: "AI SaaS",
     category: "AI · Sales SaaS",
+    filters: ["Product", "Websites"],
     year: "2025–2026",
     description:
       "Curvo AI is an AI sales companion — a revenue execution platform for sales teams. Daniel designed the website and the product: the landing page, the revenue brain platform overview, the agent studio and the deal overview.",
     deliverables: ["Product design", "Web design"],
-    summary: "From the agent studio to the deal overview.",
-    // TODO: live site
+    summary:
+      "An AI sales companion that records every call, runs agents across the deal and shows what actually wins. Marketing site and product, from the agent studio to the deal overview.",
+    liveUrl: "https://curvo.ai/",
     next: ["prism", "proxyshard", "finoqo"],
     media: [
-      m("curvo-hero-2x.avif", 2880, 2796),
-      m("curvo-medium-2x.avif", 2912, 1742),
-      m("curvo-brain-2x.avif", 2912, 2841),
-      m("curvo-studio-2x.avif", 2318, 1319),
-      m("curvo-deal-2x.avif", 2318, 1319),
+      m("curvo-hero.webp", 2880, 2604),
+      m("curvo-2.webp", 2880, 1710),
+      m("curvo-3.webp", 2880, 2810),
+      m("curvo-4.webp", 2286, 1287),
+      m("curvo-5.webp", 2286, 1287),
     ],
   },
   {
@@ -125,11 +136,13 @@ export const works: Work[] = [
     thumbnail: m("i6NWerpcbiPnEWGzphWZJIZy3A.webp", 2048, 834, { alt: "Prism neobank" }),
     industry: "Fintech",
     category: "Fintech · Neobank",
+    filters: ["Product"],
     year: "2026",
     description:
       "Prism is a neobank for freelancers and creative agencies, combining banking, invoicing and automatic tax reserving in one product. Val treated financial clarity as a design problem: a strict colour language, a hierarchy that puts the right number first, and an interface that does the math for the user. A design system built from scratch carries one identity from onboarding to Apple Watch.",
     deliverables: ["Product design", "Design system", "UI/UX"],
-    summary: "An interface that does the math, so the user never has to.",
+    summary:
+      "An interface that does the math, so the user never has to. Banking, invoicing and tax reserving for freelancers, carried by one design system from onboarding to Apple Watch.",
     next: ["proxyshard", "finoqo", "cpa-home"],
     media: [
       m("PL53DYiBtRqzPnlSlSwLeLZ95Ho.webp", 2048, 809),
@@ -144,21 +157,23 @@ export const works: Work[] = [
     title: "ProxyShard",
     by: "Daniel",
     order: 6,
-    thumbnail: m("proxy-hero-2x.avif", 2880, 3506, { pos: top, alt: "ProxyShard website" }),
+    thumbnail: m("proxy-cover.webp", 2880, 1540, { alt: "ProxyShard website", pos: "0% 50%" }),
     industry: "SaaS",
     category: "Proxy infrastructure · SaaS",
+    filters: ["Product", "Websites"],
     year: "2025–2026",
     description:
       "ProxyShard is a platform that sells proxy servers for ads, crypto and other workflows. Daniel designed the marketing site and the product: the datacenter proxy dashboard, presets for residential proxy settings and the affiliate program.",
     deliverables: ["Product design", "Web design"],
-    summary: "Buy, configure and manage proxies in one place.",
-    // TODO: live site
+    summary:
+      "Premium proxies for ads, crypto and more. A marketing site and the customer dashboard where teams buy, configure and manage proxies in one place.",
+    liveUrl: "https://proxyshard.com/",
     next: ["finoqo", "cpa-home", "puma-speedcat-relaunch"],
     media: [
-      m("proxy-hero-2x.avif", 2880, 3506),
-      m("proxy-datacenter-2x.avif", 2924, 1844),
-      m("proxy-residential-2x.avif", 2436, 1539),
-      m("proxy-affiliate-2x.avif", 2436, 1539),
+      m("proxy-hero.webp", 2880, 3346),
+      m("proxy-datacenter.webp", 2880, 1800),
+      m("proxy-residential.webp", 2392, 1495),
+      m("proxy-affiliate.webp", 2392, 1495),
     ],
   },
   {
@@ -169,11 +184,13 @@ export const works: Work[] = [
     thumbnail: m("OWllxisLAhNg7gIhG24UrpW596A.webp", 2048, 834, { alt: "Finoqo payments platform" }),
     industry: "Fintech",
     category: "Fintech · Payments",
+    filters: ["Branding", "Websites", "Product"],
     year: "2025",
     description:
       "Finoqo is a fintech platform that simplifies complex payment infrastructure for modern digital businesses. Val developed the brand identity and web experience to communicate reliability, global scale and financial precision, turning intricate payment systems into a clear, approachable interface.",
     deliverables: ["Brand identity", "Web design", "Product interface"],
-    summary: "Complex payments, made approachable.",
+    summary:
+      "Complex payments, made approachable. A brand and web experience that speaks of reliability, global scale and financial precision — without the jargon.",
     liveUrl: "https://finoqo.framer.website/",
     next: ["cpa-home", "puma-speedcat-relaunch", "1cpay"],
     media: [
@@ -189,17 +206,19 @@ export const works: Work[] = [
     title: "CPA Home",
     by: "Daniel",
     order: 8,
-    thumbnail: m("cpa-hero-2x.avif", 2880, 2624, { pos: top, alt: "CPA Home website" }),
+    thumbnail: m("cpa-cover.webp", 2880, 2094, { alt: "CPA Home website" }),
     industry: "Affiliate",
     category: "Affiliate marketing",
+    filters: ["Websites"],
     year: "2026",
     description:
       "CPA Home is an affiliate network with in-house media buying and exclusive offers that help partners scale results. Daniel designed the website, from the landing page to a section about the team behind CPA Home and how to get in touch.",
     deliverables: ["Web design"],
-    summary: "An affiliate network with its own media buying.",
-    // TODO: live site
+    summary:
+      "An affiliate network with in-house media buying and exclusive offers — a new brand backed by industry leaders, and a website that looks the part.",
+    liveUrl: "https://www.cpahome.network/",
     next: ["puma-speedcat-relaunch", "1cpay", "kyiv-school-of-economics"],
-    media: [m("cpa-hero-2x.avif", 2880, 2624), m("cpa-team-2x.avif", 2880, 4096)],
+    media: [m("cpa-hero.webp", 2880, 2434), m("cpa-team.webp", 2880, 4096)],
   },
 ];
 
