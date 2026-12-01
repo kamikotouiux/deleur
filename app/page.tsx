@@ -3,7 +3,8 @@ import AllWorks from "@/components/AllWorks";
 import Avatar from "@/components/Avatar";
 import Logos from "@/components/Logos";
 import Footer from "@/components/Footer";
-import { Appear, Parallax, ParallaxMedia, ScrollShift, Ticker } from "@/components/motion";
+import { Appear, Parallax, ParallaxMedia, Ticker } from "@/components/motion";
+import BlurText from "@/components/BlurText";
 import RotorGallery from "@/components/RotorGallery";
 import WorkCard from "@/components/WorkCard";
 import { site } from "@/content/site";
@@ -68,24 +69,26 @@ export default function Home() {
                 {site.about.experience.map((e) => {
                   const inner = (
                     <>
-                      <ScrollShift>
+                      <div>
                         <h3 className="h3">
-                          {e.company}
+                          <BlurText text={e.company} />
                           {e.slug && <span className="exp-row__arrow" aria-hidden>↗</span>}
                         </h3>
-                      </ScrollShift>
-                      <ScrollShift className="exp-row__meta-wrap">
+                      </div>
+                      <div className="exp-row__meta-wrap">
                         <div className="exp-row__meta">
-                          <p className="mono">{e.role}</p>
+                          <p className="mono">
+                            <BlurText text={e.role} stagger={0.008} delay={0.1} />
+                          </p>
                           <p className="mono exp-row__sep">{e.year ? "/" : ""}</p>
-                          <p className="mono exp-row__year">{e.year}</p>
+                          <p className="mono exp-row__year">{e.year && <BlurText text={e.year} stagger={0.008} delay={0.2} />}</p>
                         </div>
                         <div className="exp-row__dots" aria-hidden>
                           <span />
                           <span />
                           <span />
                         </div>
-                      </ScrollShift>
+                      </div>
                     </>
                   );
                   return e.slug ? (
@@ -132,10 +135,12 @@ export default function Home() {
             <div className="services__list">
               {site.services.map((s, i) => (
                 <div key={s} className={`service hairline-top${i % 2 ? " service--dim" : ""}`}>
-                  <ScrollShift className="service__inner">
-                    <h3 className="h3">{s}</h3>
+                  <div className="service__inner">
+                    <h3 className="h3">
+                      <BlurText text={s} />
+                    </h3>
                     <span className="dot" />
-                  </ScrollShift>
+                  </div>
                 </div>
               ))}
             </div>
