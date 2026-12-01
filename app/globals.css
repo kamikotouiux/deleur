@@ -1922,7 +1922,10 @@ main.main > * {
   column-gap: 5px;
   align-content: center;
   align-items: start;
-  padding-top: 40px;
+}
+/* The block sits in the middle of the space between the nav and the bottom row */
+.works-hero--split {
+  padding-top: 34px; /* nav row height */
 }
 .works-hero--split .h1 {
   text-align: left;
@@ -1950,7 +1953,7 @@ main.main > * {
   font-size: 13px;
   cursor: pointer;
   opacity: 0.4;
-  transition: opacity 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: opacity 0.2s cubic-bezier(0.65, 0, 0.35, 1);
 }
 .cat::before {
   content: "";
@@ -1962,7 +1965,7 @@ main.main > * {
   margin-top: -3px;
   background: var(--text);
   transform: scale(0);
-  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 0.2s cubic-bezier(0.65, 0, 0.35, 1);
 }
 .cat:hover,
 .cat--on {
