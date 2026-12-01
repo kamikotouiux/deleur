@@ -15,7 +15,8 @@ export const site = {
   ],
   contactLabel: "Talk about your project",
   footerLinks: [
-    { label: "kamikotouiux@gmail.com", href: "mailto:kamikotouiux@gmail.com", external: false },
+    // TODO: test address, mailbox not set up yet
+    { label: "hello@deleur.co", href: "mailto:hello@deleur.co", external: false },
     { label: "Telegram", href: "https://t.me/arctiqqa", external: true },
   ],
   // Footer links, grouped per founder (10px between groups)
