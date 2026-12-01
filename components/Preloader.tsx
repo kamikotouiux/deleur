@@ -68,7 +68,18 @@ export default function Preloader() {
         );
       },
     });
-    // keep the page from scrolling underneath (smooth scroll listens to wheel on window)
+    return () => {
+      run.stop();
+      unsub();
+      timers.forEach(clearTimeout);
+    };
+  }, [images, progress]);
+
+  // Keep the page from scrolling underneath while it is on screen (smooth scroll listens to
+  // wheel on window). Released as soon as the screen starts fading out.
+  const blocking = visible && !exiting;
+  useEffect(() => {
+    if (!blocking) return;
     const block = (e: Event) => {
       e.preventDefault();
       e.stopPropagation();
@@ -76,13 +87,10 @@ export default function Preloader() {
     window.addEventListener("wheel", block, { capture: true, passive: false });
     window.addEventListener("touchmove", block, { capture: true, passive: false });
     return () => {
-      run.stop();
-      unsub();
-      timers.forEach(clearTimeout);
       window.removeEventListener("wheel", block, { capture: true });
       window.removeEventListener("touchmove", block, { capture: true });
     };
-  }, [images, progress]);
+  }, [blocking]);
 
   // reel
   useEffect(() => {
