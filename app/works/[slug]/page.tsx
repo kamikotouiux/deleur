@@ -4,7 +4,6 @@ import AllWorks from "@/components/AllWorks";
 import Footer from "@/components/Footer";
 import { Appear, ScrollShift } from "@/components/motion";
 import NextCard from "@/components/NextCard";
-import { TestimonialSingle } from "@/components/Testimonials";
 import { WhiteButton } from "@/components/ui";
 import { site } from "@/content/site";
 import { getWork, works, type Img } from "@/content/works";
@@ -15,14 +14,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const w = getWork((await params).slug);
-  return w ? { title: `${w.title} — James Collins`, description: w.deliverablesDescription } : {};
+  return w ? { title: `${w.title} — Deléur`, description: w.summary } : {};
 }
 
-function MediaItem({ img, full }: { img: Img; full?: boolean }) {
+function MediaItem({ img }: { img: Img }) {
   return (
-    <div className={`case-media__item${full ? " case-media__item--full" : ""}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="cover" src={img.src} alt={img.alt ?? ""} width={img.w} height={img.h} loading="lazy" decoding="async" />
+    <div className="case-media__item" style={{ aspectRatio: `${img.w} / ${img.h}` }}>
+      {img.video ? (
+        <video className="cover" src={img.src} autoPlay loop muted playsInline preload="metadata" />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="cover" src={img.src} alt={img.alt ?? ""} width={img.w} height={img.h} loading="lazy" decoding="async" />
+      )}
     </div>
   );
 }
@@ -30,7 +33,6 @@ function MediaItem({ img, full }: { img: Img; full?: boolean }) {
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const work = getWork((await params).slug);
   if (!work) notFound();
-  const m = work.media;
   const next = work.next.map((s) => getWork(s)).filter(Boolean) as NonNullable<ReturnType<typeof getWork>>[];
 
   return (
@@ -45,18 +47,27 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <div className="case-tags">
               <div>
                 <span className="pill mono">{work.year}</span>
-                <span className="pill mono">{work.industry}</span>
+                <span className="pill mono">{work.category}</span>
               </div>
               <div>
-                <WhiteButton href={work.liveUrl} external>
-                  Visit website
-                </WhiteButton>
+                {work.liveUrl && (
+                  <WhiteButton href={work.liveUrl} external>
+                    Visit website
+                  </WhiteButton>
+                )}
               </div>
             </div>
           </div>
           <div className="case-thumb">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="cover" src={work.thumbnail.src} alt={work.title} width={work.thumbnail.w} height={work.thumbnail.h} />
+            <img
+              className="cover"
+              src={work.thumbnail.src}
+              alt={work.thumbnail.alt ?? work.title}
+              width={work.thumbnail.w}
+              height={work.thumbnail.h}
+              style={{ objectPosition: work.thumbnail.pos }}
+            />
           </div>
         </Appear>
 
@@ -66,8 +77,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <p className="h3 case-about__text">{work.description}</p>
           </div>
           <div>
-            <p className="mono mono--dim">Deliverbles</p>
-            <p className="body16 case-about__sub">{work.deliverablesDescription}</p>
+            <p className="mono mono--dim">Deliverables</p>
+            <p className="body16 case-about__sub">{work.summary}</p>
             <div className="deliverables">
               {work.deliverables.map((d) => (
                 <div className="deliverable hairline-top" key={d}>
@@ -79,26 +90,9 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         </section>
 
         <section className="case-media">
-          <MediaItem img={m[0]} />
-          <MediaItem img={m[1]} />
-          <MediaItem img={m[2]} full />
-          <MediaItem img={m[3]} />
-          <MediaItem img={m[4]} />
-          <MediaItem img={m[5]} full />
-          <TestimonialSingle
-            quote={work.testimonial.quote}
-            name={work.testimonial.name}
-            role={work.testimonial.role}
-            photo={work.testimonial.photo.src}
-          />
-          <MediaItem img={m[6]} />
-          <MediaItem img={m[7]} />
-          <MediaItem img={m[8]} full />
-          <MediaItem img={m[9]} />
-          <MediaItem img={m[10]} />
-          <MediaItem img={m[11]} full />
-          <MediaItem img={m[12]} />
-          <MediaItem img={m[13]} />
+          {work.media.filter((img) => img.src !== work.thumbnail.src).map((img) => (
+            <MediaItem key={img.src} img={img} />
+          ))}
         </section>
 
         <section className="more-works">

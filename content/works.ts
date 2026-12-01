@@ -1,255 +1,205 @@
-// Project (case study) content. Images live in /public/media (see scripts/fetch-media.mjs).
-export type Img = { src: string; w: number; h: number; alt?: string };
+// Case studies. Source: content/brief.md (01.12.2026). 8 cases, 4 by Val + 4 by Daniel,
+// alternating. Copy is taken from the brief as is; open questions are marked TODO.
+// Media lives in /public/media (originals: framerusercontent.com and danielkurilenko.com).
+
+export type Img = { src: string; w: number; h: number; alt?: string; video?: boolean; pos?: string };
 
 export type Work = {
   slug: string;
   title: string;
+  by: "Val" | "Daniel";
   order: number;
-  thumbnail: Img;
-  industry: string;
+  thumbnail: Img; // card + case hero
+  industry: string; // tag on cards (short)
+  category: string; // full category line from the brief
   year: string;
   description: string;
   deliverables: string[];
-  deliverablesDescription: string;
-  liveUrl: string;
-  next: string[]; // slugs
-  media: Img[]; // 14 images, in CMS order (Image 1 … Image 14)
-  testimonial: { quote: string; name: string; role: string; photo: Img };
+  summary: string; // one-line outcome
+  liveUrl?: string; // "Visit website" is hidden when empty
+  next: string[]; // slugs for "More works"
+  media: Img[]; // full-width, natural aspect ratio
 };
 
-const m = (file: string, w: number, h: number, alt = ""): Img => ({ src: `/media/${file}`, w, h, alt });
-
-const DELIVERABLES = ["Brand Strategy", "Website Design", "UI/UX Design", "Product Design", "Copywriting", "Content"];
-const LIVE = "https://www.framer.com/@muhammed-irshad/";
+const m = (file: string, w: number, h: number, extra: Partial<Img> = {}): Img => ({ src: `/media/${file}`, w, h, alt: "", ...extra });
+const v = (file: string, w: number, h: number): Img => m(file, w, h, { video: true });
+const top = "50% 0%"; // Daniel's screenshots are full pages: crop from the top
 
 export const works: Work[] = [
   {
-    slug: "skylance",
-    title: "Skylance",
+    slug: "puma-speedcat-relaunch",
+    title: "Puma Speedcat",
+    by: "Val",
     order: 1,
-    thumbnail: m("VaOy9xNVztAjNY9RQilhADulwM.png", 1464, 1075),
-    industry: "SAAS",
-    year: "2026",
+    thumbnail: m("iGl74nh3OXUf3qaCfzlrHcFl8wg.webp", 2048, 834, { alt: "Puma Speedcat relaunch campaign" }),
+    industry: "Campaign",
+    category: "Sportswear · Campaign",
+    year: "2024",
     description:
-      "Skylance approached us to modernize their digital presence ahead of a major expansion into commercial real estate development. Their previous website lacked clarity, failed to showcase their portfolio effectively, and didn’t reflect the premium quality of their projects. We created a refined visual identity and a structured web experience focused on credibility, scale, and long-term brand recognition.",
-    deliverables: DELIVERABLES,
-    deliverablesDescription:
-      "We delivered a complete brand and website redesign for Skylance, creating a more modern and premium experience that better showcased their commercial real estate projects.",
-    liveUrl: LIVE,
-    next: ["vanguard", "stravix", "sendcloud"],
+      "For the Puma Speedcat relaunch, the campaign was built on an unexpected idea: speed begins with a pause. Val contributed to the campaign concept and creative direction, shaping the central message and the visual storytelling. The relaunch ran as a national campaign on billboards and digital screens, starring Nadya Dorofeeva.",
+    deliverables: ["Campaign concept", "Creative direction", "Visual storytelling"],
+    summary: "Speed begins with a pause.",
+    // TODO: link to the campaign itself
+    next: ["1cpay", "kyiv-school-of-economics", "curvo-ai"],
     media: [
-      m("9Dl067jPLEG92m6K9H770z9HUSA.jpg", 1920, 1920, "Olive mockup"),
-      m("ld6oB4fVydBx1vjIQVK7fJQY9o0.jpg", 1920, 2370),
-      m("OrLY3bC0QLA0ZZCXf3NCT2brU.png", 1536, 1152),
-      m("gogxa36n2yAUXtg56damJTMzJg.jpg", 1920, 3413, "Olive preview"),
-      m("TZsORUWDWQZad3kSzuIz7KUZgs.jpg", 1920, 1920, "Olive phone mockup"),
-      m("6sWQyFmreHiesLiffW2WHeMq1Lk.webp", 1700, 1275, "Olive preview"),
-      m("w1N47pYVv145qz3UOCEEklK5GsY.jpg", 1920, 3413, "Olive preview"),
-      m("JsvaiM6efqtG8i62x45ghNDIMYg.png", 1465, 1073, "Olive preview"),
-      m("PKOadAtpdqPWNaAiSsYR5rEX1Ec.png", 1024, 768, "Olive preview"),
-      m("GKrKwX7t0QJ2vByRmMiZURJRh6M.jpg", 7600, 5000),
-      m("F0kefLeggC4VI6eLicA4UA0dzLk.jpg", 640, 881),
-      m("amIthQxfFVvRUYnQfLs86vMBVSw.jpeg", 1700, 1275),
-      m("PMfZs5U6yPQiObtBonfgXWXfoU.jpg", 1920, 2633),
-      m("a1WyOLlRgAF2vFKgzHkYOjX2goQ.jpg", 2400, 2750),
+      v("HA500byyGPjqSIZH3uhKHgV8w18.mp4", 1920, 668),
+      m("qPsSUlQDhbHbZGuzRvTlQ7GxHA.webp", 1440, 754),
+      v("1fzlSeKtLTgmRnA2goMezXgNZlU.mp4", 1278, 720),
+      m("tjaz9n1OoaKAv3CI4nloY7p6CMM.webp", 2048, 1178),
+      v("ecO3ofjujRBZqZBSf8jIaEmjPwE.mp4", 1278, 720),
     ],
-    testimonial: {
-      quote:
-        "“James completely transformed our online presence. The website feels modern, fast, and perfectly aligned with our brand. We started getting more inquiries within the first few weeks.”",
-      name: "Thomas Weber",
-      role: "Brand Manager",
-      photo: m("1dgdi6KXQ4MfZynz8VGZlME41QA.jpg", 640, 960),
-    },
   },
   {
-    slug: "vanguard",
-    title: "Vanguard",
+    slug: "1cpay",
+    title: "1Cpay",
+    by: "Daniel",
     order: 2,
-    thumbnail: m("fOxI8n1PTm5LgpKfmUtj1eailo.png", 1254, 1254),
-    industry: "Finance",
+    thumbnail: m("cpay-hero-2x.avif", 2880, 2324, { pos: top, alt: "1Cpay website" }),
+    industry: "Fintech",
+    category: "Fintech · Crypto banking",
     year: "2026",
     description:
-      "Vanguard builds advanced workflow tools for growing startups, but their platform felt overly technical and difficult for new users to understand. We redesigned the product marketing experience from the ground up — simplifying the messaging, improving onboarding clarity, and creating a cleaner interface that increased user trust and product engagement across every touchpoint.",
-    deliverables: DELIVERABLES,
-    deliverablesDescription:
-      "We delivered a streamlined digital experience for Vanguard that simplified their platform, improved onboarding, and strengthened their overall brand presence.",
-    liveUrl: LIVE,
-    next: ["sendcloud", "vantique", "clearview"],
+      "1Cpay is a crypto banking platform that keeps crypto and fiat in one account. Daniel designed the website: a landing page built around the 1Cpay Visa card, crypto-to-fiat exchange, IBAN and crypto swap, a real-time ledger with cards, and a three-step onboarding — create an account, get verified, fund and use.",
+    deliverables: ["Web design"],
+    summary: "Crypto and fiat, one account.",
+    // TODO: live site
+    next: ["kyiv-school-of-economics", "curvo-ai", "prism"],
     media: [
-      m("a1WyOLlRgAF2vFKgzHkYOjX2goQ.jpg", 2400, 2750, "Olive mockup"),
-      m("ld6oB4fVydBx1vjIQVK7fJQY9o0.jpg", 1920, 2370),
-      m("4vJEth3iV9RwqXkSYUhjLQclwWo.jpg", 1536, 1152),
-      m("w1N47pYVv145qz3UOCEEklK5GsY.jpg", 1920, 3413, "Olive preview"),
-      m("TZsORUWDWQZad3kSzuIz7KUZgs.jpg", 1920, 1920, "Olive phone mockup"),
-      m("6sWQyFmreHiesLiffW2WHeMq1Lk.webp", 1700, 1275, "Olive preview"),
-      m("b7D65qlpbPQidV1kvGaAQgVVaas.png", 1600, 1066, "Olive preview"),
-      m("JsvaiM6efqtG8i62x45ghNDIMYg.png", 1465, 1073, "Olive preview"),
-      m("YPbrKZOjKC3VF4pRUQ8kIOjnd4.jpg", 1920, 2400, "Olive preview"),
-      m("GKrKwX7t0QJ2vByRmMiZURJRh6M.jpg", 7600, 5000),
-      m("F0kefLeggC4VI6eLicA4UA0dzLk.jpg", 640, 881),
-      m("amIthQxfFVvRUYnQfLs86vMBVSw.jpeg", 1700, 1275),
-      m("PMfZs5U6yPQiObtBonfgXWXfoU.jpg", 1920, 2633),
-      m("0I4QgMyojGJI2AbalsGkTXmXxw.jpg", 2400, 3000),
+      m("cpay-hero-2x.avif", 2880, 2324),
+      m("cpay-products-2x.avif", 2880, 2838),
+      m("cpay-cards-2x.avif", 2400, 1144),
+      m("cpay-steps-2x.avif", 2560, 1968),
+      m("cpay-cta-2x.avif", 2400, 1144),
     ],
-    testimonial: {
-      quote:
-        "“James has an incredible sense of design. He took our rough ideas and turned them into a polished, high-end website that truly represents our brand.”",
-      name: "Ethan Walker",
-      role: "Brand Manager",
-      photo: m("qUThTDyvXgu3yPNB5SbD0ZjoZRA.png", 50, 50),
-    },
   },
   {
-    slug: "stravix",
-    title: "Stravix",
+    slug: "kyiv-school-of-economics",
+    title: "Kyiv School of Economics",
+    by: "Val",
     order: 3,
-    thumbnail: m("9FrQxgjBabGAMSOphfdOqrAH1E.webp", 1700, 1275),
-    industry: "E-commerce",
-    year: "2025",
+    thumbnail: m("zDcPTp2ZMYie63Qkkl7FSdiU.webp", 2048, 834, { alt: "Kyiv School of Economics visual system" }),
+    industry: "Education",
+    category: "Education · Advertising",
+    year: "2023–2025",
     description:
-      "Stravix was preparing to launch a new line of performance-focused outdoor equipment into a highly competitive market dominated by legacy brands. They needed a bold identity system and a campaign website capable of positioning them as modern, durable, and premium from day one. The result was a visual direction built around movement, precision, and confidence",
-    deliverables: DELIVERABLES,
-    deliverablesDescription:
-      "We delivered a bold launch campaign and ecommerce experience for Stravix, helping position the brand as modern, durable, and premium in a competitive market.",
-    liveUrl: LIVE,
-    next: ["clearview", "skylance", "vanguard"],
+      "Kyiv School of Economics needed a contemporary visual language to speak to a new generation of students. Val developed a flexible visual system used across advertising campaigns, campus communication and merchandise. It brought different university initiatives under one recognisable brand.",
+    deliverables: ["Visual system", "Advertising campaigns", "Campus communication", "Merchandise"],
+    summary: "One visual language for a new generation of students.",
+    next: ["curvo-ai", "prism", "proxyshard"],
     media: [
-      m("7SrklrleA4ykaBuozYcNGsTj8Rk.jpg", 1920, 2400, "Olive mockup"),
-      m("ld6oB4fVydBx1vjIQVK7fJQY9o0.jpg", 1920, 2370),
-      m("7sGhPQKVgRXj7FgnKA8lcy4O9U.png", 1024, 768),
-      m("9Dl067jPLEG92m6K9H770z9HUSA.jpg", 1920, 1920, "Olive preview"),
-      m("TZsORUWDWQZad3kSzuIz7KUZgs.jpg", 1920, 1920, "Olive phone mockup"),
-      m("g9x9TO5LinGnExuBESG5RQiIA.png", 900, 604, "Olive preview"),
-      m("b7D65qlpbPQidV1kvGaAQgVVaas.png", 1600, 1066, "Olive preview"),
-      m("JsvaiM6efqtG8i62x45ghNDIMYg.png", 1465, 1073, "Olive preview"),
-      m("PKOadAtpdqPWNaAiSsYR5rEX1Ec.png", 1024, 768, "Olive preview"),
-      m("GKrKwX7t0QJ2vByRmMiZURJRh6M.jpg", 7600, 5000),
-      m("F0kefLeggC4VI6eLicA4UA0dzLk.jpg", 640, 881),
-      m("amIthQxfFVvRUYnQfLs86vMBVSw.jpeg", 1700, 1275),
-      m("PMfZs5U6yPQiObtBonfgXWXfoU.jpg", 1920, 2633),
-      m("w1N47pYVv145qz3UOCEEklK5GsY.jpg", 1920, 3413),
+      m("VVlNVDL1p9Styuk4K98j9hrVTRQ.webp", 2048, 809),
+      m("rtCkOiW9R89gvfZXPW0hM2M8Lco.webp", 2048, 839),
+      m("QnJV2qkINlEMcMUHxpSJkaCUes.webp", 2048, 1179),
+      m("tYyoZdtckuvYMindl1kQxRtyI.webp", 2048, 1152),
+      m("MNMvFK9eEaNdVqcSlsWeDt1FI.webp", 2048, 1179),
     ],
-    testimonial: {
-      quote:
-        "“One of the best designers we’ve worked with. James combines creativity with strategy, and the final website felt both visually impressive and highly functional.”",
-      name: "Olivia Bennett",
-      role: "Founder at Vertex",
-      photo: m("jf04Ncb2GpCsBFu9Ui5nvy0y2NU.png", 481, 586),
-    },
   },
   {
-    slug: "sendcloud",
-    title: "Sendcloud",
+    slug: "curvo-ai",
+    title: "Curvo AI",
+    by: "Daniel",
     order: 4,
-    thumbnail: m("3xfUfTsseV1WEHgpmVmCf5E9EQ.png", 1700, 1275),
-    industry: "Lifestyle",
+    thumbnail: m("curvo-hero-2x.avif", 2880, 2796, { pos: top, alt: "Curvo AI website" }),
+    industry: "AI SaaS",
+    category: "AI · Sales SaaS",
+    year: "2025–2026",
+    description:
+      "Curvo AI is an AI sales companion — a revenue execution platform for sales teams. Daniel designed the website and the product: the landing page, the revenue brain platform overview, the agent studio and the deal overview.",
+    deliverables: ["Product design", "Web design"],
+    summary: "From the agent studio to the deal overview.",
+    // TODO: live site
+    next: ["prism", "proxyshard", "finoqo"],
+    media: [
+      m("curvo-hero-2x.avif", 2880, 2796),
+      m("curvo-medium-2x.avif", 2912, 1742),
+      m("curvo-brain-2x.avif", 2912, 2841),
+      m("curvo-studio-2x.avif", 2318, 1319),
+      m("curvo-deal-2x.avif", 2318, 1319),
+    ],
+  },
+  {
+    slug: "prism",
+    title: "Prism",
+    by: "Val",
+    order: 5,
+    thumbnail: m("i6NWerpcbiPnEWGzphWZJIZy3A.webp", 2048, 834, { alt: "Prism neobank" }),
+    industry: "Fintech",
+    category: "Fintech · Neobank",
+    year: "2026",
+    description:
+      "Prism is a neobank for freelancers and creative agencies, combining banking, invoicing and automatic tax reserving in one product. Val treated financial clarity as a design problem: a strict colour language, a hierarchy that puts the right number first, and an interface that does the math for the user. A design system built from scratch carries one identity from onboarding to Apple Watch.",
+    deliverables: ["Product design", "Design system", "UI/UX"],
+    summary: "An interface that does the math, so the user never has to.",
+    next: ["proxyshard", "finoqo", "cpa-home"],
+    media: [
+      m("PL53DYiBtRqzPnlSlSwLeLZ95Ho.webp", 2048, 809),
+      m("IYG62dy6O0tIiVJvJT7iLr2IXWc.webp", 2048, 839),
+      m("pVJw35pYY9epWDg8oMaPkZqkRYg.webp", 2048, 1179),
+      m("LfRA2C7QiqTI569F36R3pKsAwZs.webp", 2048, 1152),
+      m("yCg9HtdCZfF0pmWxb8Ips0ysDUg.webp", 2048, 1104),
+    ],
+  },
+  {
+    slug: "proxyshard",
+    title: "ProxyShard",
+    by: "Daniel",
+    order: 6,
+    thumbnail: m("proxy-hero-2x.avif", 2880, 3506, { pos: top, alt: "ProxyShard website" }),
+    industry: "SaaS",
+    category: "Proxy infrastructure · SaaS",
+    year: "2025–2026",
+    description:
+      "ProxyShard is a platform that sells proxy servers for ads, crypto and other workflows. Daniel designed the marketing site and the product: the datacenter proxy dashboard, presets for residential proxy settings and the affiliate program.",
+    deliverables: ["Product design", "Web design"],
+    summary: "Buy, configure and manage proxies in one place.",
+    // TODO: live site
+    next: ["finoqo", "cpa-home", "puma-speedcat-relaunch"],
+    media: [
+      m("proxy-hero-2x.avif", 2880, 3506),
+      m("proxy-datacenter-2x.avif", 2924, 1844),
+      m("proxy-residential-2x.avif", 2436, 1539),
+      m("proxy-affiliate-2x.avif", 2436, 1539),
+    ],
+  },
+  {
+    slug: "finoqo",
+    title: "Finoqo",
+    by: "Val",
+    order: 7,
+    thumbnail: m("OWllxisLAhNg7gIhG24UrpW596A.webp", 2048, 834, { alt: "Finoqo payments platform" }),
+    industry: "Fintech",
+    category: "Fintech · Payments",
     year: "2025",
     description:
-      "Sendcloud had grown rapidly through word-of-mouth referrals, but their brand and website no longer reflected the scale of the company. Navigation issues, inconsistent visuals, and unclear positioning made it difficult for customers to understand the platform’s full capabilities. We rebuilt the experience with a sharper content structure and a more cohesive brand system designed for growth.",
-    deliverables: DELIVERABLES,
-    deliverablesDescription:
-      "We delivered a full website and brand refresh for Sendcloud, improving navigation, clarifying their platform, and creating a more scalable digital identity.",
-    liveUrl: LIVE,
-    next: ["clearview", "sendcloud", "vanguard"],
+      "Finoqo is a fintech platform that simplifies complex payment infrastructure for modern digital businesses. Val developed the brand identity and web experience to communicate reliability, global scale and financial precision, turning intricate payment systems into a clear, approachable interface.",
+    deliverables: ["Brand identity", "Web design", "Product interface"],
+    summary: "Complex payments, made approachable.",
+    liveUrl: "https://finoqo.framer.website/",
+    next: ["cpa-home", "puma-speedcat-relaunch", "1cpay"],
     media: [
-      m("IFaea5kHlpbZbBDhXUDGizDhQc.png", 1600, 1200, "Olive mockup"),
-      m("ld6oB4fVydBx1vjIQVK7fJQY9o0.jpg", 1920, 2370),
-      m("gGLKmgaK5ihtFLbGGY52PcwFI.png", 1600, 1200),
-      m("gogxa36n2yAUXtg56damJTMzJg.jpg", 1920, 3413, "Olive preview"),
-      m("TZsORUWDWQZad3kSzuIz7KUZgs.jpg", 1920, 1920, "Olive phone mockup"),
-      m("6sWQyFmreHiesLiffW2WHeMq1Lk.webp", 1700, 1275, "Olive preview"),
-      m("b7D65qlpbPQidV1kvGaAQgVVaas.png", 1600, 1066, "Olive preview"),
-      m("JsvaiM6efqtG8i62x45ghNDIMYg.png", 1465, 1073, "Olive preview"),
-      m("PKOadAtpdqPWNaAiSsYR5rEX1Ec.png", 1024, 768, "Olive preview"),
-      m("GKrKwX7t0QJ2vByRmMiZURJRh6M.jpg", 7600, 5000),
-      m("F0kefLeggC4VI6eLicA4UA0dzLk.jpg", 640, 881),
-      m("amIthQxfFVvRUYnQfLs86vMBVSw.jpeg", 1700, 1275),
-      m("PMfZs5U6yPQiObtBonfgXWXfoU.jpg", 1920, 2633),
-      m("a1WyOLlRgAF2vFKgzHkYOjX2goQ.jpg", 2400, 2750),
+      m("fr3YeJ7Gwed1xNekQ6JUDcAyCo.webp", 3711, 1466),
+      m("5IrnU3nfyyWQZ7sY1eKsGBESKoQ.webp", 2048, 839),
+      m("DXLFvDmQUxr5KpI0vbsrHbZ7TM.webp", 2048, 1179),
+      m("dgnuDeFS9CKUk9PGvKWfEfT0rE.webp", 2048, 1152),
+      m("I5kLRcx0UOs1VP6G2O6E9n0S0D8.webp", 2048, 1179),
     ],
-    testimonial: {
-      quote:
-        "\"I've worked with Noah on transforming our digital presence, and he was essential to our growth. He has this ability to understand business challenges, not just make things look pretty. Noah built custom solutions that streamlined our processes and made our team more efficient. Working with him was seamless and professional.\"",
-      name: "Emma Carter",
-      role: "Brand Manager",
-      photo: m("SRjJPHacjelpNteQqYKu6bJ48.jpg", 640, 960),
-    },
   },
   {
-    slug: "vantique",
-    title: "Vantique",
-    order: 5,
-    thumbnail: m("BLEKykRr9GnbHM48iovITRvPokE.png", 1600, 1200),
-    industry: "Real Estate",
-    year: "2024",
+    slug: "cpa-home",
+    title: "CPA Home",
+    by: "Daniel",
+    order: 8,
+    thumbnail: m("cpa-hero-2x.avif", 2880, 2624, { pos: top, alt: "CPA Home website" }),
+    industry: "Affiliate",
+    category: "Affiliate marketing",
+    year: "2026",
     description:
-      "Vantique specializes in handcrafted interior products inspired by vintage European design, but their online presence lacked the sophistication of the products themselves. We developed a warm and timeless visual identity paired with an editorial-style website that elevated product storytelling and created a more immersive shopping experience across desktop and mobile.",
-    deliverables: DELIVERABLES,
-    deliverablesDescription:
-      "We delivered an editorial-inspired ecommerce experience for Vantique that elevated their handcrafted products through timeless visuals and stronger storytelling.",
-    liveUrl: LIVE,
-    next: ["skylance", "sendcloud", "vantique"],
-    media: [
-      m("9Dl067jPLEG92m6K9H770z9HUSA.jpg", 1920, 1920, "Olive mockup"),
-      m("ld6oB4fVydBx1vjIQVK7fJQY9o0.jpg", 1920, 2370),
-      m("OJc7TyXojIXz18j7LepPMscnJE0.jpg", 1600, 1200),
-      m("w1N47pYVv145qz3UOCEEklK5GsY.jpg", 1920, 3413, "Olive preview"),
-      m("TZsORUWDWQZad3kSzuIz7KUZgs.jpg", 1920, 1920, "Olive phone mockup"),
-      m("gGLKmgaK5ihtFLbGGY52PcwFI.png", 1600, 1200, "Olive preview"),
-      m("b7D65qlpbPQidV1kvGaAQgVVaas.png", 1600, 1066, "Olive preview"),
-      m("JsvaiM6efqtG8i62x45ghNDIMYg.png", 1465, 1073, "Olive preview"),
-      m("iYWBIpZwPDWGH8fdVAjkeKahBU.png", 1536, 1152, "Olive preview"),
-      m("GKrKwX7t0QJ2vByRmMiZURJRh6M.jpg", 7600, 5000),
-      m("F0kefLeggC4VI6eLicA4UA0dzLk.jpg", 640, 881),
-      m("ve1jI7TX1GEpH9d86qWopCVA1o.jpg", 2400, 1615),
-      m("PMfZs5U6yPQiObtBonfgXWXfoU.jpg", 1920, 2633),
-      m("a1WyOLlRgAF2vFKgzHkYOjX2goQ.jpg", 2400, 2750),
-    ],
-    testimonial: {
-      quote:
-        "“We needed a website that looked professional but also converted visitors into clients. James nailed both. Communication was clear, and the process was effortless.”",
-      name: "Sophia Bennett",
-      role: "Brand Manager",
-      photo: m("zI3mvikjztKHVCX9j9vKwn4AhR4.png", 50, 50),
-    },
-  },
-  {
-    slug: "clearview",
-    title: "Clearview",
-    order: 6,
-    thumbnail: m("PVY1A8wJ1fbDfB4H2OFdcHeApZQ.png", 1600, 1200),
-    industry: "Electronics",
-    year: "2024",
-    description:
-      "Clearview provides analytics software for modern finance teams, yet their website relied heavily on technical jargon and outdated layouts that overwhelmed potential customers. We reworked the brand communication to feel more approachable and trustworthy while designing a streamlined website focused on clarity, usability, and converting enterprise leads more effectively.",
-    deliverables: DELIVERABLES,
-    deliverablesDescription:
-      "We delivered a modern SaaS website for Clearview that made their financial analytics platform feel cleaner, more approachable, and easier to understand.",
-    liveUrl: LIVE,
-    next: ["stravix", "sendcloud", "clearview"],
-    media: [
-      m("7SrklrleA4ykaBuozYcNGsTj8Rk.jpg", 1920, 2400, "Olive mockup"),
-      m("ld6oB4fVydBx1vjIQVK7fJQY9o0.jpg", 1920, 2370),
-      m("iJgpwRY0QUdgMGUXUFFDg7yAu8.jpg", 1600, 1200),
-      m("gogxa36n2yAUXtg56damJTMzJg.jpg", 1920, 3413, "Olive preview"),
-      m("TZsORUWDWQZad3kSzuIz7KUZgs.jpg", 1920, 1920, "Olive phone mockup"),
-      m("IeJLjdtiIQSj4joYvryN3E02jU.png", 1600, 1200, "Olive preview"),
-      m("b7D65qlpbPQidV1kvGaAQgVVaas.png", 1600, 1066, "Olive preview"),
-      m("JsvaiM6efqtG8i62x45ghNDIMYg.png", 1465, 1073, "Olive preview"),
-      m("OrLY3bC0QLA0ZZCXf3NCT2brU.png", 1536, 1152, "Olive preview"),
-      m("GKrKwX7t0QJ2vByRmMiZURJRh6M.jpg", 7600, 5000),
-      m("F0kefLeggC4VI6eLicA4UA0dzLk.jpg", 640, 881),
-      m("BLEKykRr9GnbHM48iovITRvPokE.png", 1600, 1200),
-      m("PMfZs5U6yPQiObtBonfgXWXfoU.jpg", 1920, 2633),
-      m("a1WyOLlRgAF2vFKgzHkYOjX2goQ.jpg", 2400, 2750),
-    ],
-    testimonial: {
-      quote:
-        "“James completely transformed our online presence. The website feels modern, fast, and perfectly aligned with our brand. We started getting more inquiries within the first few weeks.”",
-      name: "Olivia Bennett",
-      role: "Brand Manager",
-      photo: m("ZP4C9GA95QzvhKDEVLj7iu7RDM.png", 50, 50),
-    },
+      "CPA Home is an affiliate network with in-house media buying and exclusive offers that help partners scale results. Daniel designed the website, from the landing page to a section about the team behind CPA Home and how to get in touch.",
+    deliverables: ["Web design"],
+    summary: "An affiliate network with its own media buying.",
+    // TODO: live site
+    next: ["puma-speedcat-relaunch", "1cpay", "kyiv-school-of-economics"],
+    media: [m("cpa-hero-2x.avif", 2880, 2624), m("cpa-team-2x.avif", 2880, 4096)],
   },
 ];
 

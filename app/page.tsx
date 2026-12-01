@@ -1,9 +1,7 @@
 import AllWorks from "@/components/AllWorks";
 import Footer from "@/components/Footer";
-import { logos } from "@/components/Logos";
 import { Appear, Parallax, ParallaxMedia, ScrollShift, Ticker } from "@/components/motion";
 import RotorGallery from "@/components/RotorGallery";
-import Testimonials from "@/components/Testimonials";
 import WorkCard from "@/components/WorkCard";
 import { site } from "@/content/site";
 import { worksSorted } from "@/content/works";
@@ -33,7 +31,7 @@ export default function Home() {
         {/* Works */}
         <Appear as="section" className="works-section">
           <div className="works-grid">
-            {worksSorted.slice(0, 6).map((w, i) => (
+            {worksSorted.map((w, i) => (
               <WorkCard key={w.slug} work={w} priority={i < 2} />
             ))}
           </div>
@@ -53,8 +51,9 @@ export default function Home() {
                 ) : (
                   <div key={a.label} className="about__avatar">
                     <div className="avatar-placeholder">
-                      <p className="mono mono--dim">{a.label}</p>
-                      <p className="mono mono--dim">Placeholder</p>
+                      <p className="mono">{a.label}</p>
+                      <p className="mono mono--dim">{a.role}</p>
+                      <p className="mono mono--dim">Portrait — placeholder</p>
                     </div>
                   </div>
                 ),
@@ -97,12 +96,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Client logos */}
-        <section className="logos">
-          <p className="mono">Clients &amp; partners</p>
-          <Ticker velocity={100}>{logos}</Ticker>
-        </section>
-
         {/* Gallery */}
         <section className="gallery">
           <ParallaxMedia className="gallery__main" src={site.gallery.main.src} parallax={15} />
@@ -116,8 +109,6 @@ export default function Home() {
           </div>
         </section>
 
-        <Testimonials items={site.testimonials} />
-
         {/* 3D carousel */}
         <section className="carousel3d">
           <RotorGallery images={site.rotor} speed={30} />
@@ -127,7 +118,7 @@ export default function Home() {
         <section className="services">
           <div className="services__grid">
             <div className="services__title">
-              <p className="mono mono--dim">What i do</p>
+              <p className="mono mono--dim">What we do</p>
             </div>
             <div className="services__list">
               {site.services.map((s, i) => (
@@ -142,25 +133,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Numbers */}
-        <section className="numbers">
-          <p className="mono mono--dim numbers__mobile-title">Numbers</p>
-          <ScrollShift className="numbers__grid" y={40} spring={{ stiffness: 120, damping: 26, mass: 1 }}>
-            {site.numbers.map((n) => (
-              <div className="num-card hairline-left" key={n.label}>
-                <ScrollShift y={60} opacity={0.6}>
-                  <h4 className="number">{n.value}</h4>
-                </ScrollShift>
-                <div className="num-card__label">
-                  <span className="dot" />
-                  <p className="mono">{n.label}</p>
-                </div>
-              </div>
-            ))}
-          </ScrollShift>
-        </section>
-
-        <AllWorks video={site.allWorks.video} image={site.gallery.main.src} />
+        <AllWorks image={site.allWorks.image} />
       </main>
       <Footer />
     </>

@@ -1,105 +1,91 @@
-// Global site content (copy, links and media used outside of case studies).
+// Global site content. Source: content/brief.md (01.12.2026) + docs/landing-brief.md.
+// Nothing here is invented: open points are marked TODO.
 export const site = {
-  name: "James Collins",
-  title: "James - Framer portfolio Website template",
+  name: "Deléur",
+  title: "Deléur — Brand, web and product design",
   description:
-    "James is a refined and modern portfolio template for designers, freelancers, and creative professionals who want to present their work with clarity and confidence.",
-  role: "Digital designer",
-  location: "Vancouver,USA",
-  email: "mailto:mail.com",
+    "Independent design agency led by Val Anpilogov and Daniel Kurilenko. Brands, campaigns, websites and digital products with a character of their own.",
+  role: "Independent design agency",
+  location: "Warsaw · Bratislava",
   nav: [
     { label: "Home", href: "/" },
     { label: "About", href: "/#about" },
     { label: "Projects", href: "/works" },
     { label: "Contact", href: "/#footer" },
   ],
+  // TODO: studio email on a Deléur domain (not bought yet). Until then — Telegram of each founder.
+  contactLabel: "Talk about your project",
   footerLinks: [
-    { label: "Hello@james.com", href: "mailto:mail.com", external: false },
-    { label: "Instagram", href: "https://instagram.com", external: true },
-    { label: "X", href: "https://X.com", external: true },
+    { label: "Write to Daniel", href: "https://t.me/arctiqqa", external: true },
+    { label: "Write to Val", href: "https://t.me/anpilogov_vv", external: true },
   ],
   socials: [
-    { label: "LNKDN", href: "https://Linkedin.com" },
-    { label: "IG", href: "https://Instagram.com" },
-    { label: "BHNCE", href: "https://Behance.com" },
+    { label: "Daniel · LinkedIn", href: "https://www.linkedin.com/in/daniel-kurilenko/" },
+    { label: "Daniel · Portfolio", href: "https://danielkurilenko.com" },
+    { label: "Val · LinkedIn", href: "https://www.linkedin.com/in/anpilogov-vv" },
+    { label: "Val · Behance", href: "https://www.behance.net/vladimir82f8" },
+    { label: "Val · Portfolio", href: "https://anpilogov.framer.website/" },
   ],
   about: {
-    // Two portraits stacked in the left column. Set `src` (e.g. "/media/val.jpg") to replace a placeholder.
+    // Portraits. Put a file in /public/media and set `src` (e.g. "/media/daniel.jpg") to replace a placeholder.
     avatars: [
-      { src: null as string | null, alt: "Avatar", label: "Avatar 01" },
-      { src: null as string | null, alt: "Val", label: "Avatar 02 — Val" },
+      { src: null as string | null, alt: "Daniel Kurilenko", label: "Daniel Kurilenko", role: "Co-founder & Creative Director" },
+      { src: null as string | null, alt: "Val Anpilogov", label: "Val Anpilogov", role: "Co-founder & Creative Director" },
     ],
     paragraphs: [
-      "I craft clean, modern digital experiences that bring brands to life. With 12+ years of experience in website and brand design, I combine strategy and visual clarity to create work that is both engaging, impactful, and conversion-focused.",
-      "I help businesses turn ideas into strong visual identities and high-impact websites — delivering thoughtful, user-centered design that communicates clearly, builds trust, and supports long-term growth and recognition.",
+      "We create brands, campaigns, websites and digital products with a character of their own. Val and Daniel lead one team from the first conversation to the finished work.",
+      "Bring us a launch, a brand ready to be seen differently, or a product experience that needs rethinking. One of us leads your project and stays close to it, from the first call to handover.",
     ],
     experience: [
-      { company: "Anthropic", role: "Lead designer", year: "2026" },
-      { company: "Open ai", role: "Lead designer", year: "2025" },
-      { company: "Microsoft", role: "Art director", year: "2024" },
-      { company: "Google", role: "junior designer", year: "2023" },
+      { company: "Deléur", role: "Co-founders", year: "2026" },
+      { company: "Design Punks", role: "Val · CEO", year: "2023 — now" },
+      { company: "Kyiv School of Economics", role: "Val · Visual system", year: "2023–2025" },
+      { company: "Puma Speedcat", role: "Val · Campaign", year: "2024" },
+      { company: "ProxyShard", role: "Daniel · Product & web", year: "2025–2026" },
+      { company: "Curvo AI", role: "Daniel · Product & web", year: "2025–2026" },
+      { company: "1Cpay", role: "Daniel · Web design", year: "2026" },
     ],
   },
+  // Home gallery: work outside the 8 selected cases, to show range.
   gallery: {
-    main: { src: "/media/OJc7TyXojIXz18j7LepPMscnJE0.jpg", alt: "" },
+    main: { src: "/media/tjaz9n1OoaKAv3CI4nloY7p6CMM.webp", alt: "Puma Speedcat" },
     images: [
-      { src: "/media/a1WyOLlRgAF2vFKgzHkYOjX2goQ.jpg", alt: "" },
-      { src: "/media/JsvaiM6efqtG8i62x45ghNDIMYg.png", alt: "" },
+      { src: "/media/MNMvFK9eEaNdVqcSlsWeDt1FI.webp", alt: "Kyiv School of Economics merch" },
+      { src: "/media/LfRA2C7QiqTI569F36R3pKsAwZs.webp", alt: "Prism app" },
     ],
   },
-  testimonials: [
-    {
-      quote:
-        "“We needed a website that looked great and converted visitors into clients. James nailed both. Communication was clear, and the process was effortless. The result helped us build more trust with potential customers.”",
-      name: "Noah lyles",
-      role: "Ceo at framer",
-      photo: "/media/zI3mvikjztKHVCX9j9vKwn4AhR4.png",
-    },
-    {
-      quote:
-        "“We wanted a clean website that actually helped generate leads, and James delivered exactly that. The attention to detail, responsiveness, and overall experience were top-notch from start to finish.”",
-      name: "Daniel Carter",
-      role: "Founder at Nova",
-      photo: "/media/ZP4C9GA95QzvhKDEVLj7iu7RDM.png",
-    },
-    {
-      quote:
-        "“Working with James was one of the smoothest experiences we’ve had. The website feels modern, fast, and perfectly aligned with our brand. We’ve already seen an increase in inquiries since launch.”",
-      name: "Emily Rodriguez",
-      role: "Ceo at Vertex",
-      photo: "/media/qUThTDyvXgu3yPNB5SbD0ZjoZRA.png",
-    },
-  ],
   rotor: [
-    "/media/xMVS2xSHzY4y3XYvd9pzygVnBlE.png",
-    "/media/mR8XRvVxHhIIvisZc4yi7Okahw.png",
-    "/media/gSqFS8mhxRZxDtIZGwhuesbeOg.png",
-    "/media/JsvaiM6efqtG8i62x45ghNDIMYg.png",
-    "/media/GxGSpwqHBUqchvoNxtS6VBAoA.png",
-    "/media/mgaUhEfr3ik1NNGn8eIoitIjE.png",
-    "/media/seL3HA0DUjIdus2JlKQy7Iptak.png",
-    "/media/ve1jI7TX1GEpH9d86qWopCVA1o.jpg",
-    "/media/a1WyOLlRgAF2vFKgzHkYOjX2goQ.jpg",
-    "/media/iJgpwRY0QUdgMGUXUFFDg7yAu8.jpg",
+    "/media/U9K2UkccHsc0W7P5OYf5GOeEaxI.webp",
+    "/media/Kftp5ukDbRBQyoF3drRcJZCopBQ.webp",
+    "/media/39yBGsH6FP1w2V63b36gWoQJW4.webp",
+    "/media/p08z9JJcV0gNqM4HplqvvIb6bE.webp",
+    "/media/yCg9HtdCZfF0pmWxb8Ips0ysDUg.webp",
+    "/media/QnJV2qkINlEMcMUHxpSJkaCUes.webp",
+    "/media/dgnuDeFS9CKUk9PGvKWfEfT0rE.webp",
+    "/media/cpay-cards-2x.avif",
+    "/media/curvo-medium-2x.avif",
+    "/media/web3-hero-2x.avif",
   ],
-  services: ["Website design", "Art direction", "Branding", "Framer development", "UX / Ui Design", "Design system"],
-  numbers: [
-    { value: "75+", label: "Projects done" },
-    { value: "15", label: "Years of experience" },
-    { value: "10", label: "Countries" },
-    { value: "25+", label: "Awards won" },
+  services: [
+    "Brand identity",
+    "Campaigns & social",
+    "Creative direction",
+    "Website design",
+    "Product design (UX/UI)",
+    "App design",
+    "Design systems",
   ],
   allWorks: {
-    video: "/media/474m6gLq692u7ChD6AHAUqEM7A.mp4",
-    image: "/media/fOxI8n1PTm5LgpKfmUtj1eailo.png",
+    // Light image so the dark ALL WORKS label stays readable after the palette inversion.
+    image: "/media/DXLFvDmQUxr5KpI0vbsrHbZ7TM.webp",
   },
   trail: [
-    "/media/j8DSlqgoxEZM2uVoWQqIv7AlEc.png",
-    "/media/OgDPhkAElsKv2xjnvu6i55lgQrA.png",
-    "/media/F0kefLeggC4VI6eLicA4UA0dzLk.jpg",
-    "/media/4vGzObUkHCkB2Bd1dwnhQtjTBag.jpg",
-    "/media/4cLoypGKP2R8Tq6wV0EqUrUqjDg.png",
-    "/media/ubqmL1mNq5pFdVVR4IlaUem5IXE.png",
-    "/media/pZpxNiNz5IpoLllARCQpRE5dtg.png",
+    "/media/877A213NQfwwNiWJ6sCvcsuDUys.webp",
+    "/media/D5lbrth1VCzShernFD2iNvZmM.webp",
+    "/media/MNMvFK9eEaNdVqcSlsWeDt1FI.webp",
+    "/media/iLpDG7RgLPbPVqnaj8hLfXvWKo4.webp",
+    "/media/pVJw35pYY9epWDg8oMaPkZqkRYg.webp",
+    "/media/rkIQmDDWaKR01INt5qcRECzIqnM.webp",
+    "/media/Ccrjb4MTjXQknv6RaOIMEnUQ.webp",
   ],
 };

@@ -14,6 +14,7 @@ export default function NextCard({ work }: { work: Work }) {
           className="cover"
           src={work.thumbnail.src}
           alt={work.title}
+          style={{ objectPosition: work.thumbnail.pos }}
           initial={{ scale: 1.4 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true }}

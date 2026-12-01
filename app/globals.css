@@ -1531,3 +1531,51 @@ main.main > * {
     aspect-ratio: 1;
   }
 }
+
+/* Numbers block removed (no confirmed figures) — keep the breathing room it gave before ALL WORKS */
+.services {
+  margin-bottom: 300px;
+}
+@media (max-width: 809.98px) {
+  .services {
+    margin-bottom: 140px;
+  }
+}
+/* Experience roles can be long: let them wrap on the right instead of overflowing */
+.exp-row {
+  gap: 20px;
+}
+.exp-row__meta {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  text-align: right;
+}
+@media (max-width: 809.98px) {
+  .exp-row__meta {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+/* Case media: one column, every visual at its natural aspect ratio */
+.case-media {
+  display: flex;
+  flex-direction: column;
+}
+.case-media .case-media__item {
+  width: 100%;
+  aspect-ratio: auto;
+}
+
+/* Gallery now follows About directly (logos block removed): restore the gap */
+.gallery {
+  padding-top: 180px;
+}
+@media (max-width: 809.98px) {
+  .gallery {
+    padding-top: 140px;
+  }
+}
+.next-card .mono {
+  white-space: normal;
+}

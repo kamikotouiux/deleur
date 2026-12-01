@@ -4,7 +4,7 @@ import { Appear, Parallax } from "@/components/motion";
 import WorkCard from "@/components/WorkCard";
 import { worksSorted } from "@/content/works";
 
-export const metadata: Metadata = { title: "All works — James Collins" };
+export const metadata: Metadata = { title: "All works — Deléur" };
 
 export default function WorksPage() {
   return (
@@ -16,7 +16,7 @@ export default function WorksPage() {
           </Parallax>
           <div className="works-hero__bottom">
             <p className="mono mono--regular">Available for work</p>
-            <p className="mono mono--regular">©2020-2026</p>
+            <p className="mono mono--regular">©2026 Deléur</p>
           </div>
         </Appear>
         <Appear as="section" className="works-list">

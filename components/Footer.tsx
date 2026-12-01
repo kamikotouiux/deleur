@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="footer__cta">
         <div className="available">
           <span className="available__dot" />
-          <p className="mono">Available for work</p>
+          <p className="mono">{site.contactLabel}</p>
         </div>
         <div className="footer__links">
           {site.footerLinks.map((l) => (

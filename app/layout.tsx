@@ -11,14 +11,9 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variab
 export const metadata: Metadata = {
   title: site.title,
   description: site.description,
-  icons: { icon: "/media/VKsJi3o6WbDBJ1jomfVR76zPdWo.png" },
-  openGraph: {
-    type: "website",
-    title: site.title,
-    description: site.description,
-    images: ["/media/eKVObzplYQjt9EpCv172o6mvNq4.png"],
-  },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: ["/media/eKVObzplYQjt9EpCv172o6mvNq4.png"] },
+  // TODO: favicon and social preview image for Deléur
+  openGraph: { type: "website", title: site.title, description: site.description, siteName: "Deléur" },
+  twitter: { card: "summary", title: site.title, description: site.description },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f0f0f0" };

@@ -13,6 +13,7 @@ export default function WorkCard({ work, priority = false }: { work: Work; prior
           alt={work.thumbnail.alt ?? work.title}
           width={work.thumbnail.w}
           height={work.thumbnail.h}
+          style={{ objectPosition: work.thumbnail.pos }}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
         />
