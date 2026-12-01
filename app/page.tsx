@@ -142,7 +142,7 @@ export default function Home() {
           </div>
         </section>
 
-        <AllWorks />
+        <AllWorks unfocused />
       </main>
       <Footer />
     </>
