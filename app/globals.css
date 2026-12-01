@@ -2052,3 +2052,28 @@ main.main > * {
     padding-top: calc(min(128px, 8.6vw) * 0.14);
   }
 }
+
+/* Draggable marquee (components/DragTicker.tsx) */
+.drag-ticker {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.drag-ticker--dragging {
+  cursor: grabbing;
+}
+.drag-ticker__track {
+  will-change: transform;
+}
+.drag-ticker svg {
+  pointer-events: none;
+}
+.logos .drag-ticker__track {
+  gap: 120px;
+}
+@media (max-width: 809.98px) {
+  .logos .drag-ticker__track {
+    gap: 72px;
+  }
+}

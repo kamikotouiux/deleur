@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { Ticker } from "./motion";
+import DragTicker from "./DragTicker";
 
-/* "Clients & partners" strip. Logos are monochrome SVGs in content/logos (fill = currentColor,
+/* "Clients & partners" strip: drifts on its own, can be grabbed and thrown (DragTicker). Logos are monochrome SVGs in content/logos (fill = currentColor,
    viewBox cropped to the artwork), inlined at build time so they take the text colour.
    Sizes follow an equal-area rule so wide wordmarks and compact marks look the same weight. */
 const LOGOS: { file: string; name: string }[] = [
@@ -34,7 +34,7 @@ export default function Logos() {
   return (
     <section className="logos">
       <p className="mono">Clients &amp; partners</p>
-      <Ticker velocity={100}>
+      <DragTicker velocity={100}>
         {LOGOS.map(({ file, name }) => {
           const { svg, height } = load(file);
           return (
@@ -48,7 +48,7 @@ export default function Logos() {
             />
           );
         })}
-      </Ticker>
+      </DragTicker>
     </section>
   );
 }
