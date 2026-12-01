@@ -62,7 +62,7 @@ export default function Home() {
               <div className="experience">
                 <div className="experience__title">
                   <span className="dot dot--dim" style={{ width: 6, height: 6 }} />
-                  <p className="mono">Experience</p>
+                  <p className="mono">Works</p>
                 </div>
                 {site.about.experience.map((e) => {
                   const inner = (

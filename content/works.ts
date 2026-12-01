@@ -4,6 +4,10 @@
 
 export type Img = { src: string; w: number; h: number; alt?: string; video?: boolean; pos?: string };
 
+// Industries shown in the Projects page list (only ones that have at least one case)
+export const FILTERS = ["Fintech & Crypto", "AI & SaaS", "Education", "Fashion & Sport", "Marketing"] as const;
+export type Filter = (typeof FILTERS)[number];
+
 export type Work = {
   slug: string;
   title: string;
@@ -12,6 +16,7 @@ export type Work = {
   thumbnail: Img; // card + case hero
   industry: string; // tag on cards (short)
   category: string; // full category line from the brief
+  filters: Filter[]; // categories in the Projects page list
   year: string;
   description: string;
   deliverables: string[];
@@ -33,6 +38,7 @@ export const works: Work[] = [
     thumbnail: m("iGl74nh3OXUf3qaCfzlrHcFl8wg.webp", 2048, 834, { alt: "Puma Speedcat relaunch campaign" }),
     industry: "Campaign",
     category: "Sportswear · Campaign",
+    filters: ["Fashion & Sport"],
     year: "2024",
     description:
       "For the Puma Speedcat relaunch, the campaign was built on an unexpected idea: speed begins with a pause. Val contributed to the campaign concept and creative direction, shaping the central message and the visual storytelling. The relaunch ran as a national campaign on billboards and digital screens, starring Nadya Dorofeeva.",
@@ -57,6 +63,7 @@ export const works: Work[] = [
     thumbnail: m("cpay-cover.webp", 2880, 2094, { alt: "1Cpay website" }),
     industry: "Fintech",
     category: "Fintech · Crypto banking",
+    filters: ["Fintech & Crypto"],
     year: "2026",
     description:
       "1Cpay is a crypto banking platform that keeps crypto and fiat in one account. Daniel designed the website: a landing page built around the 1Cpay Visa card, crypto-to-fiat exchange, IBAN and crypto swap, a real-time ledger with cards, and a three-step onboarding — create an account, get verified, fund and use.",
@@ -81,6 +88,7 @@ export const works: Work[] = [
     thumbnail: m("zDcPTp2ZMYie63Qkkl7FSdiU.webp", 2048, 834, { alt: "Kyiv School of Economics visual system" }),
     industry: "Education",
     category: "Education · Advertising",
+    filters: ["Education"],
     year: "2023–2025",
     description:
       "Kyiv School of Economics needed a contemporary visual language to speak to a new generation of students. Val developed a flexible visual system used across advertising campaigns, campus communication and merchandise. It brought different university initiatives under one recognisable brand.",
@@ -104,6 +112,7 @@ export const works: Work[] = [
     thumbnail: m("curvo-cover.webp", 2880, 2094, { alt: "Curvo AI website", pos: "0% 50%" }),
     industry: "AI SaaS",
     category: "AI · Sales SaaS",
+    filters: ["AI & SaaS"],
     year: "2025–2026",
     description:
       "Curvo AI is an AI sales companion — a revenue execution platform for sales teams. Daniel designed the website and the product: the landing page, the revenue brain platform overview, the agent studio and the deal overview.",
@@ -128,6 +137,7 @@ export const works: Work[] = [
     thumbnail: m("i6NWerpcbiPnEWGzphWZJIZy3A.webp", 2048, 834, { alt: "Prism neobank" }),
     industry: "Fintech",
     category: "Fintech · Neobank",
+    filters: ["Fintech & Crypto"],
     year: "2026",
     description:
       "Prism is a neobank for freelancers and creative agencies, combining banking, invoicing and automatic tax reserving in one product. Val treated financial clarity as a design problem: a strict colour language, a hierarchy that puts the right number first, and an interface that does the math for the user. A design system built from scratch carries one identity from onboarding to Apple Watch.",
@@ -151,6 +161,7 @@ export const works: Work[] = [
     thumbnail: m("proxy-cover.webp", 2880, 1540, { alt: "ProxyShard website", pos: "0% 50%" }),
     industry: "SaaS",
     category: "Proxy infrastructure · SaaS",
+    filters: ["AI & SaaS"],
     year: "2025–2026",
     description:
       "ProxyShard is a platform that sells proxy servers for ads, crypto and other workflows. Daniel designed the marketing site and the product: the datacenter proxy dashboard, presets for residential proxy settings and the affiliate program.",
@@ -174,6 +185,7 @@ export const works: Work[] = [
     thumbnail: m("OWllxisLAhNg7gIhG24UrpW596A.webp", 2048, 834, { alt: "Finoqo payments platform" }),
     industry: "Fintech",
     category: "Fintech · Payments",
+    filters: ["Fintech & Crypto"],
     year: "2025",
     description:
       "Finoqo is a fintech platform that simplifies complex payment infrastructure for modern digital businesses. Val developed the brand identity and web experience to communicate reliability, global scale and financial precision, turning intricate payment systems into a clear, approachable interface.",
@@ -198,6 +210,7 @@ export const works: Work[] = [
     thumbnail: m("cpa-cover.webp", 2880, 2094, { alt: "CPA Home website" }),
     industry: "Affiliate",
     category: "Affiliate marketing",
+    filters: ["Marketing"],
     year: "2026",
     description:
       "CPA Home is an affiliate network with in-house media buying and exclusive offers that help partners scale results. Daniel designed the website, from the landing page to a section about the team behind CPA Home and how to get in touch.",
