@@ -24,7 +24,11 @@ export const site = {
     { label: "BHNCE", href: "https://Behance.com" },
   ],
   about: {
-    image: { src: "/media/9yyHM6Q0rFOLDTe0K8G9svNqU0.png", alt: "James Collins — UI / UX Designer" },
+    // Two portraits stacked in the left column. Set `src` (e.g. "/media/val.jpg") to replace a placeholder.
+    avatars: [
+      { src: null as string | null, alt: "Avatar", label: "Avatar 01" },
+      { src: null as string | null, alt: "Val", label: "Avatar 02 — Val" },
+    ],
     paragraphs: [
       "I craft clean, modern digital experiences that bring brands to life. With 12+ years of experience in website and brand design, I combine strategy and visual clarity to create work that is both engaging, impactful, and conversion-focused.",
       "I help businesses turn ideas into strong visual identities and high-impact websites — delivering thoughtful, user-centered design that communicates clearly, builds trust, and supports long-term growth and recognition.",

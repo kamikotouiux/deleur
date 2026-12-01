@@ -34,7 +34,7 @@ export default function WorkCard({ work, priority = false }: { work: Work; prior
         </div>
       </div>
       <div className="work-card__plus" aria-hidden>
-        <PlusIcon color="#000" strokeWidth={2} />
+        <PlusIcon color="#f0f0f0" strokeWidth={2} />
       </div>
     </Link>
   );

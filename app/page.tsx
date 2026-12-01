@@ -46,7 +46,20 @@ export default function Home() {
             <div className="ticker-dot ticker-dot--about" />
           </Ticker>
           <div className="about__body">
-            <ParallaxMedia className="about__image" src={site.about.image.src} alt={site.about.image.alt} parallax={15} />
+            <div className="about__image">
+              {site.about.avatars.map((a) =>
+                a.src ? (
+                  <ParallaxMedia key={a.label} className="about__avatar" src={a.src} alt={a.alt} parallax={15} />
+                ) : (
+                  <div key={a.label} className="about__avatar">
+                    <div className="avatar-placeholder">
+                      <p className="mono mono--dim">{a.label}</p>
+                      <p className="mono mono--dim">Placeholder</p>
+                    </div>
+                  </div>
+                ),
+              )}
+            </div>
             <div className="about__info">
               <div className="about__desc">
                 {site.about.paragraphs.map((p) => (

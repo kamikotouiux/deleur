@@ -5,12 +5,17 @@
    Phone    ≤ 809.98px
 ------------------------------------------------------------------- */
 :root {
-  --bg: rgb(0, 0, 0);
-  --text: rgb(255, 255, 255);
-  --text-2: rgba(255, 255, 255, 0.8);
-  --border: rgba(255, 255, 255, 0.1);
+  /* Inverted palette: former black → #F0F0F0, former white → #1E1E1E */
+  --bg: #f0f0f0;
+  --text: #1e1e1e;
+  --text-2: rgba(30, 30, 30, 0.8);
+  --border: rgba(30, 30, 30, 0.1);
   --green: rgb(0, 255, 17);
-  --nav-bg-mobile: rgba(255, 255, 255, 0.14);
+  /* Nav uses mix-blend-mode: difference. #D2D2D2 lands exactly on #1E1E1E over the #F0F0F0 page
+     and still inverts over photos, like the original white-on-black nav did. */
+  --nav-ink: #d2d2d2;
+  --nav-bg-mobile: rgba(210, 210, 210, 0.14);
+  --radius-visual: 24px;
   --pad: 5px;
   --ease-card: cubic-bezier(0.12, 0.23, 0.5, 1);
   --font-display: var(--font-inter), "Inter", system-ui, sans-serif;
@@ -78,8 +83,8 @@ ul {
 }
 
 ::selection {
-  background: #fff;
-  color: #000;
+  background: var(--text);
+  color: var(--bg);
 }
 
 /* ------------------------------------------------------------------
@@ -300,6 +305,7 @@ main.main > * {
   display: flex;
   justify-content: center;
   pointer-events: none;
+  color: var(--nav-ink);
 }
 .nav__inner {
   display: flex;
@@ -494,7 +500,7 @@ main.main > * {
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(240, 240, 240, 0.1);
   backdrop-filter: blur(25px);
   -webkit-backdrop-filter: blur(25px);
   overflow: clip;
@@ -1274,7 +1280,7 @@ main.main > * {
   align-items: center;
   padding: 8px 12px;
   background: var(--text);
-  color: #000;
+  color: var(--bg);
 }
 .btn-white {
   display: inline-flex;
@@ -1282,7 +1288,7 @@ main.main > * {
   justify-content: center;
   padding: 8px 12px;
   background: var(--text);
-  color: #000;
+  color: var(--bg);
 }
 .case-thumb {
   width: 100%;
@@ -1465,4 +1471,63 @@ main.main > * {
 }
 .btn-white .flip__face {
   transform-origin: 50% 50% -6.5px;
+}
+
+/* ------------------------------------------------------------------
+   Rounded visuals (24px) — everything except the ALL WORKS block
+------------------------------------------------------------------- */
+.work-card,
+.about__image,
+.about__avatar,
+.gallery__main,
+.gallery__row > div,
+.case-thumb,
+.case-media__item,
+.next-card__img,
+.footer__trail > div {
+  border-radius: var(--radius-visual);
+  overflow: hidden;
+  isolation: isolate; /* keeps the radius clipping scaled / parallax children in Safari */
+}
+.rotor__face {
+  border-radius: var(--radius-visual);
+}
+
+/* About: two avatars instead of one visual */
+.about__image {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: visible;
+  border-radius: 0;
+  isolation: auto;
+}
+.about__avatar {
+  flex: 1 0 0;
+  min-height: 0;
+  position: relative;
+}
+.avatar-placeholder {
+  position: absolute;
+  inset: 0;
+  background: #dcdcdc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .about__image {
+    flex-direction: row;
+  }
+}
+@media (max-width: 809.98px) {
+  .about__image {
+    aspect-ratio: auto;
+  }
+  .about__avatar {
+    flex: none;
+    aspect-ratio: 1;
+  }
 }
